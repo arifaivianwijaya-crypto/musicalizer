@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Audio Visualizer - Pro DJ Edition with Dynamic Logo</title>
+  <title>DreamWave // Anime Music Visualizer</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -19,7 +19,7 @@
       top: 0; left: 0; width: 100vw; height: 100vh;
       background-size: cover;
       background-position: center;
-      filter: blur(12px) brightness(0.25);
+      filter: blur(12px) brightness(0.34);
       transform: scale(1.03);
       transition: filter 0.05s ease-out, transform 0.05s ease-out;
       z-index: 0;
@@ -319,6 +319,94 @@
       overflow: hidden;
       white-space: nowrap;
     }
+
+    /* ================= ANIME VISUALIZER ENHANCEMENT ================= */
+    :root { --anime-accent: #75eaff; --anime-pink: #ff75c8; }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background:
+        radial-gradient(circle at 50% 45%, transparent 0 24%, rgba(255,255,255,.025) 38%, transparent 60%),
+        linear-gradient(180deg, rgba(5,8,18,.08), rgba(5,5,14,.32));
+      mix-blend-mode: screen;
+    }
+    #visualizer { mix-blend-mode: screen; }
+    .anime-title {
+      font-size: 9px;
+      color: #ff8fd8;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px rgba(255,117,200,.6);
+    }
+    .logo-container.mode-center {
+      width: 154px; height: 154px;
+      border: 2px solid rgba(117,234,255,.85);
+      box-shadow:
+        0 0 12px rgba(117,234,255,.75),
+        0 0 35px rgba(117,234,255,.3),
+        inset 0 0 25px rgba(117,234,255,.15);
+    }
+    .logo-container.mode-center::before,
+    .logo-container.mode-center::after {
+      content: "";
+      position: absolute;
+      inset: -16px;
+      border: 1px solid rgba(255,117,200,.45);
+      border-radius: 50%;
+      animation: animeRing 7s linear infinite;
+    }
+    .logo-container.mode-center::after {
+      inset: -29px;
+      border-style: dashed;
+      border-color: rgba(117,234,255,.3);
+      animation-duration: 11s;
+      animation-direction: reverse;
+    }
+    @keyframes animeRing { to { transform: rotate(360deg); } }
+
+    .controls-wrapper {
+      background:
+        linear-gradient(180deg, rgba(25,27,43,.94), rgba(8,10,18,.96)),
+        radial-gradient(circle at 50% 0, rgba(117,234,255,.1), transparent 55%);
+      border-color: rgba(117,234,255,.25);
+      box-shadow:
+        0 30px 70px rgba(0,0,0,.92),
+        0 0 30px rgba(117,234,255,.08),
+        inset 0 1px 0 rgba(255,255,255,.12);
+    }
+    .dj-brand { color: #75eaff; text-shadow: 0 0 12px rgba(117,234,255,.45); }
+    select:hover { border-color: #ff75c8; box-shadow: 0 0 12px rgba(255,117,200,.12); }
+    .btn-dj:hover { border-color: #ff75c8; box-shadow: 0 0 12px rgba(255,117,200,.12); }
+
+    /* ================= UI THEME SYSTEM ================= */
+    .controls-wrapper { --ui-a:#75eaff; --ui-b:#ff75c8; --ui-panel:rgba(0,0,0,.34); --ui-border:rgba(117,234,255,.28); isolation:isolate; }
+    .controls-wrapper::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; border-radius:inherit; background:linear-gradient(90deg,transparent 0 4%,rgba(255,255,255,.035) 4.2% 4.35%,transparent 4.5% 95.5%,rgba(255,255,255,.035) 95.7% 95.85%,transparent 96%),linear-gradient(180deg,rgba(255,255,255,.025),transparent 30%); }
+    .controls-wrapper::after { content:"DREAMWAVE // UI"; position:absolute; top:4px; right:18px; font-size:7px; letter-spacing:2px; color:var(--ui-a); opacity:.55; pointer-events:none; text-shadow:0 0 8px var(--ui-a); }
+    .controls-wrapper .dj-header { border-bottom-color:color-mix(in srgb,var(--ui-a) 22%,transparent); }
+    .controls-wrapper .dj-brand { color:var(--ui-a); text-shadow:0 0 12px color-mix(in srgb,var(--ui-a) 55%,transparent); }
+    .controls-wrapper .dj-section { background:linear-gradient(145deg,color-mix(in srgb,var(--ui-panel) 90%,transparent),rgba(0,0,0,.18)); border-color:color-mix(in srgb,var(--ui-border) 75%,transparent); box-shadow:inset 0 0 22px color-mix(in srgb,var(--ui-a) 3%,transparent); }
+    .controls-wrapper .dj-lcd-screen { border-color:color-mix(in srgb,var(--ui-a) 25%,#1a2634); background:linear-gradient(135deg,rgba(255,255,255,.025),transparent 45%),rgba(4,7,14,.88); }
+    .controls-wrapper .dj-lcd-screen label { color:var(--ui-a); text-shadow:0 0 8px color-mix(in srgb,var(--ui-a) 55%,transparent); }
+    .controls-wrapper select { color:var(--ui-a); border-color:color-mix(in srgb,var(--ui-a) 28%,#253346); background:rgba(5,8,17,.92); }
+    .controls-wrapper select:hover,.controls-wrapper select:focus { border-color:var(--ui-b); box-shadow:0 0 14px color-mix(in srgb,var(--ui-b) 18%,transparent); }
+    .controls-wrapper .btn-dj:hover { color:#fff; border-color:var(--ui-a); box-shadow:0 0 14px color-mix(in srgb,var(--ui-a) 16%,transparent); }
+    .controls-wrapper input[type=range]::-webkit-slider-thumb { border-color:var(--ui-a); box-shadow:0 0 10px color-mix(in srgb,var(--ui-a) 22%,transparent),inset 0 1px 0 #fff; }
+    .controls-wrapper.ui-cyberpunk { --ui-a:#00e5ff;--ui-b:#ff2bd6;--ui-panel:rgba(8,10,25,.55);--ui-border:rgba(0,229,255,.28); background:linear-gradient(180deg,rgba(22,25,45,.97),rgba(5,8,17,.98)),repeating-linear-gradient(90deg,transparent 0 35px,rgba(0,229,255,.025) 36px 37px);border-color:rgba(0,229,255,.38);box-shadow:0 30px 80px rgba(0,0,0,.95),0 0 35px rgba(0,229,255,.12),inset 0 1px 0 rgba(255,255,255,.13); }
+    .controls-wrapper.ui-holo { --ui-a:#9bf7ff;--ui-b:#b98cff;--ui-panel:rgba(255,255,255,.055);--ui-border:rgba(155,247,255,.3); backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);background:linear-gradient(135deg,rgba(110,235,255,.12),rgba(170,120,255,.08) 48%,rgba(255,255,255,.035));border-color:rgba(155,247,255,.34);box-shadow:0 30px 90px rgba(0,0,0,.78),0 0 40px rgba(155,247,255,.1),inset 0 1px 0 rgba(255,255,255,.22); }
+    .controls-wrapper.ui-holo .dj-section { backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px); }
+    .controls-wrapper.ui-sakura { --ui-a:#ff9bd6;--ui-b:#b99cff;--ui-panel:rgba(35,12,34,.5);--ui-border:rgba(255,155,214,.3);background:linear-gradient(180deg,rgba(48,24,52,.97),rgba(14,8,21,.98));border-color:rgba(255,155,214,.35);box-shadow:0 30px 80px rgba(0,0,0,.9),0 0 38px rgba(255,110,195,.13),inset 0 1px 0 rgba(255,255,255,.12); }
+    .controls-wrapper.ui-midnight { --ui-a:#b9c9ff;--ui-b:#75eaff;--ui-panel:rgba(10,15,35,.58);--ui-border:rgba(185,201,255,.25);background:linear-gradient(180deg,rgba(17,25,51,.98),rgba(3,6,17,.99));border-color:rgba(185,201,255,.3);box-shadow:0 30px 90px rgba(0,0,0,.95),0 0 40px rgba(100,140,255,.1),inset 0 1px 0 rgba(255,255,255,.1); }
+    .controls-wrapper.ui-crimson { --ui-a:#ffb347;--ui-b:#ff3d61;--ui-panel:rgba(38,8,12,.54);--ui-border:rgba(255,82,90,.3);background:linear-gradient(180deg,rgba(48,18,22,.98),rgba(12,5,8,.99));border-color:rgba(255,82,90,.34);box-shadow:0 30px 90px rgba(0,0,0,.96),0 0 42px rgba(255,45,65,.12),inset 0 1px 0 rgba(255,255,255,.1); }
+
+    @media (max-width: 760px) {
+      .controls-wrapper { width: 96vw; padding: 10px; }
+      .dj-grid { grid-template-columns: 1fr; max-height: 52vh; overflow-y: auto; }
+      .track-info { left: 16px; top: 16px; }
+      .track-title { font-size: 15px; }
+    }
+
   </style>
 </head>
 <body>
@@ -381,6 +469,13 @@
             <option value="supernova">💥 Supernova Explosion</option>
             <option value="eqstars">✨ Equalizer Starfield</option>
             <option value="liquidwaves">🌊 Liquid Cyber Waves</option>
+            <option value="animeaura">✨ Anime Aura Pulse</option>
+            <option value="energywings">🪽 Energy Wings</option>
+            <option value="magiccircle">🔮 Anime Magic Circle</option>
+            <option value="sakurapetals">🌸 Sakura Petal Storm</option>
+            <option value="galaxyring">🌌 Anime Galaxy Ring</option>
+            <option value="powerburst">⚡ Shonen Power Burst</option>
+            <option value="animeopening">🎬 Anime Opening Scene</option>
           </select>
           <label>TEMA WARNA / PALETTE</label>
           <select id="paletteSelect">
@@ -388,6 +483,10 @@
             <option value="fire">🔥 Fire & Lava</option>
             <option value="matrix">🌿 Matrix Green</option>
             <option value="space">🌌 Deep Space</option>
+            <option value="sakura">🌸 Sakura Dream</option>
+            <option value="animeblue">💠 Anime Sky</option>
+            <option value="moon">🌙 Moon Fantasy</option>
+            <option value="crimson">🔥 Crimson Battle</option>
           </select>
         </div>
         <div class="fader-group">
@@ -425,6 +524,16 @@
       <div class="dj-section">
         <div class="dj-section-title">Track & Utility</div>
         <div class="dj-lcd-screen">
+          <label>MENU / UI THEME</label>
+          <select id="uiThemeSelect" aria-label="Tema menu">
+            <option value="cyberpunk">⚡ Cyberpunk Neon</option>
+            <option value="holo">💠 Holographic Glass</option>
+            <option value="sakura">🌸 Sakura Interface</option>
+            <option value="midnight">🌙 Midnight Anime</option>
+            <option value="crimson">🔥 Crimson Battle</option>
+          </select>
+        </div>
+        <div class="dj-lcd-screen">
           <label>PLAYLIST TRACK</label>
           <select id="playlistSelect" class="playlist-select">
             <option value="">(Playlist Kosong)</option>
@@ -455,724 +564,1142 @@
   </div>
 
   <script>
-    const canvas = document.getElementById('visualizer');
-    const ctx = canvas.getContext('2d');
-    const audioPlayer = document.getElementById('audioPlayer');
-    const bgContainer = document.getElementById('bgContainer');
-    const dropOverlay = document.getElementById('dropOverlay');
-    const trackInfo = document.getElementById('trackInfo');
-    const trackTitle = document.getElementById('trackTitle');
-    const trackTime = document.getElementById('trackTime');
-    const controlsWrapper = document.getElementById('controlsWrapper');
-    const sensitivitySlider = document.getElementById('sensitivitySlider');
-    const sensValue = document.getElementById('sensValue');
-    const bassSlider = document.getElementById('bassSlider');
-    const bassValue = document.getElementById('bassValue');
-    const volumeSlider = document.getElementById('volumeSlider');
-    const volumeValue = document.getElementById('volumeValue');
-    const bpmSlider = document.getElementById('bpmSlider');
-    const bpmValue = document.getElementById('bpmValue');
-    const playlistSelect = document.getElementById('playlistSelect');
-    const clipLed = document.getElementById('clipLed');
-    const signalLed = document.getElementById('signalLed');
+  const canvas = document.getElementById('visualizer');
+  const ctx = canvas.getContext('2d');
+  const audioPlayer = document.getElementById('audioPlayer');
+  const bgContainer = document.getElementById('bgContainer');
+  const dropOverlay = document.getElementById('dropOverlay');
+  const trackInfo = document.getElementById('trackInfo');
+  const trackTitle = document.getElementById('trackTitle');
+  const trackTime = document.getElementById('trackTime');
+  const controlsWrapper = document.getElementById('controlsWrapper');
+  const sensitivitySlider = document.getElementById('sensitivitySlider');
+  const sensValue = document.getElementById('sensValue');
+  const bassSlider = document.getElementById('bassSlider');
+  const bassValue = document.getElementById('bassValue');
+  const volumeSlider = document.getElementById('volumeSlider');
+  const volumeValue = document.getElementById('volumeValue');
+  const bpmSlider = document.getElementById('bpmSlider');
+  const bpmValue = document.getElementById('bpmValue');
+  const playlistSelect = document.getElementById('playlistSelect');
+  const clipLed = document.getElementById('clipLed');
+  const signalLed = document.getElementById('signalLed');
+  const logoContainer = document.getElementById('logoContainer');
+  const logoImg = document.getElementById('logoImg');
 
-    const logoContainer = document.getElementById('logoContainer');
-    const logoImg = document.getElementById('logoImg');
+  let currentMode = 'waveform';
+  let currentPalette = 'cyberpunk';
+  let sensitivity = 1;
+  let rotationAngle = 0;
+  let peakArray = new Array(64).fill(0);
+  let hasCustomLogo = false;
+  let playlist = [];
+  let currentTrackIndex = 0;
+  let audioCtx, analyser, source, bassFilter, isInitialized = false;
 
-    let currentMode = 'waveform';
-    let currentPalette = 'cyberpunk';
-    let sensitivity = 1;
-    let rotationAngle = 0;
-    let peakArray = new Array(64).fill(0);
-    let hasCustomLogo = false;
+  const circularModes = [
+    'circular','liquid','spiral','hexagon','vortex','lotus',
+    'firering','radialbars','cyberweb','vinyl','blackhole','prism',
+    'animeaura','magiccircle','galaxyring'
+  ];
+  const trailModes = ['particles','vortex','firering','hyperspace','plasma','blackhole','matrixrain','supernova','eqstars','sakurapetals','animeopening'];
 
-    // Daftar preset visualizer berbasis lingkaran (center circle)
-    const circularModes = ['circular', 'liquid', 'spiral', 'hexagon', 'vortex', 'lotus', 'firering', 'radialbars', 'cyberweb', 'vinyl', 'blackhole', 'prism'];
+  const dustParticles = Array.from({length: 70}, () => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    size: Math.random() * 2 + 0.5,
+    speedX: (Math.random() - 0.5) * 0.5,
+    speedY: -Math.random() * 0.8 - 0.2,
+    opacity: Math.random() * 0.6 + 0.2
+  }));
 
-    let playlist = [];
-    let currentTrackIndex = 0;
+  const mainParticles = Array.from({length: 150}, () => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    size: Math.random() * 3 + 1,
+    sX: (Math.random() - 0.5) * 2,
+    sY: (Math.random() - 0.5) * 2
+  }));
 
-    const dustParticles = Array.from({length: 60}, () => ({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
-      size: Math.random() * 2 + 0.5,
-      speedX: (Math.random() - 0.5) * 0.5,
-      speedY: -Math.random() * 0.8 - 0.2,
-      opacity: Math.random() * 0.6 + 0.2
-    }));
+  const debrisParticles = Array.from({length: 55}, () => ({
+    angle: Math.random() * Math.PI * 2,
+    dist: Math.random() * 180 + 60,
+    speed: Math.random() * 3 + 1,
+    size: Math.random() * 3 + 1
+  }));
 
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+  const stars = Array.from({length: 120}, () => ({
+    x: (Math.random() - 0.5) * window.innerWidth,
+    y: (Math.random() - 0.5) * window.innerHeight,
+    z: Math.random() * window.innerWidth + 1
+  }));
+
+  const matrixColumns = Array.from({length: 45}, (_, i) => ({
+    x: i * 32,
+    y: Math.random() * window.innerHeight,
+    speed: 2 + Math.random() * 4,
+    length: 6 + Math.floor(Math.random() * 10)
+  }));
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    mainParticles.forEach(p => {
+      if (p.x > canvas.width) p.x = Math.random() * canvas.width;
+      if (p.y > canvas.height) p.y = Math.random() * canvas.height;
+    });
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  function getThemeColor(hueOffset, opacity = 1) {
+    let hue, sat = 100, light = 62;
+    switch (currentPalette) {
+      case 'fire': hue = (hueOffset * 0.28) % 70; break;
+      case 'matrix': hue = 105 + (hueOffset * 0.16) % 60; break;
+      case 'space': hue = 205 + (hueOffset * 0.42) % 90; break;
+      case 'sakura': hue = 315 + (hueOffset * 0.20) % 45; sat = 92; light = 68; break;
+      case 'animeblue': hue = 185 + (hueOffset * 0.24) % 55; sat = 96; light = 67; break;
+      case 'moon': hue = 205 + (hueOffset * 0.16) % 35; sat = 58; light = 78; break;
+      case 'crimson': hue = (hueOffset * 0.16) % 35; sat = 100; light = 62; break;
+      default: hue = ((hueOffset * 3) % 360 + 360) % 360;
     }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+    return `hsla(${hue}, ${sat}%, ${light}%, ${Math.max(0, Math.min(1, opacity))})`;
+  }
 
-    function getThemeColor(hueOffset, opacity = 1) {
-      switch(currentPalette) {
-        case 'fire': return `hsla(${hueOffset * 0.3}, 100%, 50%, ${opacity})`;
-        case 'matrix': return `hsla(${120 + hueOffset * 0.2}, 100%, 50%, ${opacity})`;
-        case 'space': return `hsla(${220 + hueOffset * 0.4}, 90%, 60%, ${opacity})`;
-        default: return `hsla(${(hueOffset * 3) % 360}, 100%, 60%, ${opacity})`;
-      }
+  function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+  function amp(v) { return clamp((v * sensitivity) / 255, 0, 1.5); }
+  function freqAt(arr, index) { return arr[Math.floor(index) % arr.length] || 0; }
+  function waveSample(arr, index) {
+    return ((arr[Math.floor(index) % arr.length] || 128) - 128) / 128;
+  }
+  function getFrequencyAverage(arr, start, end) {
+    let sum = 0, count = 0;
+    const a = clamp(Math.floor(start), 0, arr.length - 1);
+    const b = clamp(Math.floor(end), a + 1, arr.length);
+    for (let i = a; i < b; i++) { sum += arr[i]; count++; }
+    return count ? sum / count : 0;
+  }
+  function roundRectPath(x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function updateLogoLayout() {
+    if (!hasCustomLogo) return;
+    logoContainer.classList.add('active');
+    logoContainer.classList.toggle('mode-center', circularModes.includes(currentMode));
+    logoContainer.classList.toggle('mode-paper', !circularModes.includes(currentMode));
+  }
+
+  const uiThemeSelect = document.getElementById('uiThemeSelect');
+
+  function applyUITheme(theme) {
+    const safe = ['cyberpunk','holo','sakura','midnight','crimson'].includes(theme) ? theme : 'cyberpunk';
+    controlsWrapper.classList.remove('ui-cyberpunk','ui-holo','ui-sakura','ui-midnight','ui-crimson');
+    controlsWrapper.classList.add('ui-' + safe);
+    uiThemeSelect.value = safe;
+    try { localStorage.setItem('dreamwave-ui-theme', safe); } catch (_) {}
+  }
+  let savedUITheme = 'cyberpunk';
+  try { savedUITheme = localStorage.getItem('dreamwave-ui-theme') || 'cyberpunk'; } catch (_) {}
+  applyUITheme(savedUITheme);
+  uiThemeSelect.addEventListener('change', e => applyUITheme(e.target.value));
+
+  document.getElementById('modeSelect').addEventListener('change', e => {
+    currentMode = e.target.value;
+    rotationAngle = 0;
+    peakArray.fill(0);
+    updateLogoLayout();
+  });
+  document.getElementById('paletteSelect').addEventListener('change', e => currentPalette = e.target.value);
+
+  sensitivitySlider.addEventListener('input', e => {
+    sensitivity = parseFloat(e.target.value);
+    sensValue.innerText = sensitivity.toFixed(1) + 'x';
+  });
+  bassSlider.addEventListener('input', e => {
+    const val = parseFloat(e.target.value);
+    bassValue.innerText = (val > 0 ? '+' : '') + val + ' dB';
+    if (bassFilter) bassFilter.gain.value = val;
+  });
+  volumeSlider.addEventListener('input', e => {
+    const val = parseFloat(e.target.value);
+    volumeValue.innerText = Math.round(val * 100) + '%';
+    audioPlayer.volume = val;
+  });
+  bpmSlider.addEventListener('input', e => {
+    const val = parseFloat(e.target.value);
+    bpmValue.innerText = val.toFixed(2) + 'x';
+    audioPlayer.playbackRate = val;
+  });
+
+  canvas.addEventListener('click', () => {
+    controlsWrapper.classList.toggle('hidden');
+    trackInfo.classList.toggle('hidden');
+  });
+
+  function initAudio() {
+    if (isInitialized) {
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return;
     }
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 2048;
+    analyser.minDecibels = -90;
+    analyser.maxDecibels = -10;
+    analyser.smoothingTimeConstant = 0.82;
 
-    /* UPDATE TAMPILAN LOGO SESUAI MODE VISUALIZER */
-    function updateLogoLayout() {
-      if (!hasCustomLogo) return;
-      logoContainer.classList.add('active');
+    bassFilter = audioCtx.createBiquadFilter();
+    bassFilter.type = 'lowshelf';
+    bassFilter.frequency.value = 250;
+    bassFilter.gain.value = parseFloat(bassSlider.value);
 
-      if (circularModes.includes(currentMode)) {
-        logoContainer.classList.remove('mode-paper');
-        logoContainer.classList.add('mode-center');
-      } else {
-        logoContainer.classList.remove('mode-center');
-        logoContainer.classList.add('mode-paper');
-      }
+    source = audioCtx.createMediaElementSource(audioPlayer);
+    source.connect(bassFilter);
+    bassFilter.connect(analyser);
+    analyser.connect(audioCtx.destination);
+    isInitialized = true;
+    draw();
+  }
+
+  function playTrack(index) {
+    if (!playlist.length || index < 0 || index >= playlist.length) return;
+    currentTrackIndex = index;
+    const file = playlist[index];
+    audioPlayer.src = URL.createObjectURL(file);
+    audioPlayer.playbackRate = parseFloat(bpmSlider.value);
+    audioPlayer.volume = parseFloat(volumeSlider.value);
+    trackTitle.innerText = `${index + 1}. ${file.name}`;
+    playlistSelect.value = String(index);
+    initAudio();
+    const promise = audioPlayer.play();
+    if (promise) promise.catch(() => {});
+    signalLed.classList.add('green');
+  }
+
+  function addFilesToPlaylist(files) {
+    const audioFiles = Array.from(files).filter(f =>
+      f.type.startsWith('audio/') || /\.(mp3|wav|ogg|flac|m4a|aac)$/i.test(f.name)
+    );
+    if (!audioFiles.length) return;
+    const startIndex = playlist.length;
+    playlist.push(...audioFiles);
+    updatePlaylistUI();
+    if (startIndex === 0 || audioPlayer.paused) playTrack(startIndex);
+  }
+
+  function updatePlaylistUI() {
+    playlistSelect.innerHTML = '';
+    if (!playlist.length) {
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.innerText = '(Playlist Kosong)';
+      playlistSelect.appendChild(opt);
+      return;
     }
-
-    document.getElementById('modeSelect').addEventListener('change', (e) => {
-      currentMode = e.target.value;
-      updateLogoLayout();
+    playlist.forEach((file, index) => {
+      const option = document.createElement('option');
+      option.value = index;
+      option.innerText = `${index + 1}. ${file.name}`;
+      playlistSelect.appendChild(option);
     });
+    playlistSelect.value = String(currentTrackIndex);
+  }
 
-    document.getElementById('paletteSelect').addEventListener('change', (e) => currentPalette = e.target.value);
-    
-    sensitivitySlider.addEventListener('input', (e) => {
-      sensitivity = parseFloat(e.target.value);
-      sensValue.innerText = sensitivity.toFixed(1) + 'x';
-    });
+  document.getElementById('folderInput').addEventListener('change', e => addFilesToPlaylist(e.target.files));
+  document.getElementById('audioFiles').addEventListener('change', e => addFilesToPlaylist(e.target.files));
+  playlistSelect.addEventListener('change', e => {
+    if (e.target.value !== '') playTrack(parseInt(e.target.value, 10));
+  });
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    if (playlist.length) playTrack((currentTrackIndex + 1) % playlist.length);
+  });
+  document.getElementById('prevBtn').addEventListener('click', () => {
+    if (playlist.length) playTrack((currentTrackIndex - 1 + playlist.length) % playlist.length);
+  });
+  audioPlayer.addEventListener('ended', () => {
+    if (playlist.length) playTrack((currentTrackIndex + 1) % playlist.length);
+  });
 
-    bassSlider.addEventListener('input', (e) => {
-      const val = parseFloat(e.target.value);
-      bassValue.innerText = (val > 0 ? '+' : '') + val + ' dB';
-      if (bassFilter) bassFilter.gain.value = val;
-    });
+  function loadBgImage(file) {
+    if (!file) return;
+    bgContainer.style.backgroundImage = `url(${URL.createObjectURL(file)})`;
+  }
+  document.getElementById('bgFile').addEventListener('change', e => loadBgImage(e.target.files[0]));
 
-    volumeSlider.addEventListener('input', (e) => {
-      const val = parseFloat(e.target.value);
-      volumeValue.innerText = Math.round(val * 100) + '%';
-      audioPlayer.volume = val;
-    });
+  function loadLogoImage(file) {
+    if (!file) return;
+    logoImg.src = URL.createObjectURL(file);
+    hasCustomLogo = true;
+    updateLogoLayout();
+  }
+  document.getElementById('logoFile').addEventListener('change', e => loadLogoImage(e.target.files[0]));
 
-    bpmSlider.addEventListener('input', (e) => {
-      const val = parseFloat(e.target.value);
-      bpmValue.innerText = val.toFixed(2) + 'x';
-      audioPlayer.playbackRate = val;
-    });
+  window.addEventListener('dragover', e => {
+    e.preventDefault();
+    dropOverlay.classList.add('active');
+  });
+  window.addEventListener('dragleave', e => {
+    if (e.clientX === 0 && e.clientY === 0) dropOverlay.classList.remove('active');
+  });
+  window.addEventListener('drop', e => {
+    e.preventDefault();
+    dropOverlay.classList.remove('active');
+    const files = e.dataTransfer.files;
+    if (!files.length) return;
+    const image = Array.from(files).find(f => f.type.startsWith('image/'));
+    if (image) loadBgImage(image);
+    addFilesToPlaylist(files);
+  });
 
-    canvas.addEventListener('click', () => {
+  window.addEventListener('keydown', e => {
+    if (e.code === 'Space' && e.target.tagName !== 'SELECT') {
+      e.preventDefault();
+      if (!isInitialized) initAudio();
+      audioPlayer.paused ? audioPlayer.play() : audioPlayer.pause();
+    } else if (e.code === 'KeyH') {
       controlsWrapper.classList.toggle('hidden');
       trackInfo.classList.toggle('hidden');
-    });
+    } else if (e.code === 'ArrowRight' && audioPlayer.duration) {
+      audioPlayer.currentTime = Math.min(audioPlayer.duration, audioPlayer.currentTime + 5);
+    } else if (e.code === 'ArrowLeft') {
+      audioPlayer.currentTime = Math.max(0, audioPlayer.currentTime - 5);
+    }
+  });
 
-    let audioCtx, analyser, source, bassFilter, isInitialized = false;
+  document.getElementById('fullBtn').addEventListener('click', async () => {
+    try {
+      if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+      else await document.exitFullscreen();
+    } catch (err) {}
+  });
 
-    function initAudio() {
-      if (isInitialized) return;
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 2048;
-      
-      bassFilter = audioCtx.createBiquadFilter();
-      bassFilter.type = 'lowshelf';
-      bassFilter.frequency.value = 250;
-      bassFilter.gain.value = parseFloat(bassSlider.value);
+  document.getElementById('snapBtn').addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.download = `Visualizer-Snapshot-${Date.now()}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
 
-      source = audioCtx.createMediaElementSource(audioPlayer);
-      source.connect(bassFilter);
-      bassFilter.connect(analyser);
-      analyser.connect(audioCtx.destination);
-      
-      isInitialized = true;
-      draw();
+  audioPlayer.addEventListener('timeupdate', () => {
+    trackTime.innerText = `${formatTime(audioPlayer.currentTime)} / ${formatTime(audioPlayer.duration || 0)}`;
+  });
+  function formatTime(sec) {
+    if (!Number.isFinite(sec)) sec = 0;
+    const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+  }
+
+  function draw() {
+    requestAnimationFrame(draw);
+    if (!analyser) return;
+
+    const waveArray = new Uint8Array(analyser.fftSize);
+    const freqArray = new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteTimeDomainData(waveArray);
+    analyser.getByteFrequencyData(freqArray);
+
+    const bassLevel = clamp(getFrequencyAverage(freqArray, 0, 12) * sensitivity, 0, 255);
+    const energy = clamp(getFrequencyAverage(freqArray, 8, 90) * sensitivity, 0, 255);
+
+    clipLed.classList.toggle('red', bassLevel > 220);
+    signalLed.classList.toggle('green', !audioPlayer.paused);
+
+    bgContainer.style.filter = `blur(${10 - (bassLevel / 255) * 6}px) brightness(${0.15 + (bassLevel / 255) * 0.75})`;
+    bgContainer.style.transform = `scale(${1 + (bassLevel / 255) * 0.08})`;
+
+    if (hasCustomLogo && logoContainer.classList.contains('mode-center')) {
+      const logoScale = 1 + (bassLevel / 255) * 0.12;
+      logoContainer.style.transform = `translate(-50%, -50%) scale(${logoScale})`;
     }
 
-    function playTrack(index) {
-      if (playlist.length === 0 || index < 0 || index >= playlist.length) return;
-      currentTrackIndex = index;
-      const file = playlist[currentTrackIndex];
-      audioPlayer.src = URL.createObjectURL(file);
-      audioPlayer.playbackRate = parseFloat(bpmSlider.value);
-      audioPlayer.volume = parseFloat(volumeSlider.value);
-      trackTitle.innerText = `${currentTrackIndex + 1}. ${file.name}`;
-      playlistSelect.value = currentTrackIndex;
-      audioPlayer.play();
-      signalLed.classList.add('green');
-      initAudio();
+    if (trailModes.includes(currentMode)) {
+      ctx.fillStyle = currentMode === 'animeopening' || currentMode === 'sakurapetals' ? 'rgba(5, 6, 18, 0.14)' : 'rgba(5, 6, 8, 0.22)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
 
-    function addFilesToPlaylist(files) {
-      const audioFiles = Array.from(files).filter(f => 
-        f.type.startsWith('audio/') || f.name.endsWith('.mp3') || f.name.endsWith('.wav') || f.name.endsWith('.ogg') || f.name.endsWith('.flac')
-      );
-      if (audioFiles.length === 0) return;
+    drawDustParticles(bassLevel);
+    rotationAngle += 0.002 + (bassLevel / 255) * 0.018;
 
-      const startIndex = playlist.length;
-      playlist.push(...audioFiles);
-      updatePlaylistUI();
-      if (startIndex === 0 || audioPlayer.paused) {
-        playTrack(startIndex);
-      }
+    switch (currentMode) {
+      case 'waveform': drawWaveform(waveArray); break;
+      case 'circular': drawCircular(freqArray, bassLevel); break;
+      case 'bars': drawBars(freqArray); break;
+      case 'particles': drawParticles(freqArray, bassLevel); break;
+      case 'starburst': drawStarburst(freqArray, bassLevel); break;
+      case 'liquid': drawLiquid(freqArray, bassLevel); break;
+      case 'mirror': drawMirror(freqArray, bassLevel); break;
+      case 'spiral': drawSpiral(freqArray, bassLevel); break;
+      case 'hexagon': drawHexagon(freqArray, bassLevel); break;
+      case 'dna': drawDNA(freqArray, bassLevel); break;
+      case 'vortex': drawVortex(freqArray, bassLevel); break;
+      case 'lotus': drawLotus(freqArray, bassLevel); break;
+      case 'firering': drawFireRing(freqArray, bassLevel); break;
+      case 'radialbars': drawRadialBars(freqArray, bassLevel); break;
+      case 'cyberweb': drawCyberWeb(freqArray, bassLevel); break;
+      case 'plasma': drawPlasma(freqArray, bassLevel); break;
+      case 'hyperspace': drawHyperspace(freqArray, bassLevel); break;
+      case 'vinyl': drawVinyl(freqArray, bassLevel); break;
+      case 'dualwave': drawDualWave(waveArray, bassLevel); break;
+      case 'blackhole': drawBlackHole(freqArray, bassLevel); break;
+      case 'matrixrain': drawMatrixRain(freqArray, bassLevel); break;
+      case 'prism': drawPrism(freqArray, bassLevel); break;
+      case 'supernova': drawSupernova(freqArray, bassLevel); break;
+      case 'eqstars': drawEqStars(freqArray, bassLevel); break;
+      case 'liquidwaves': drawLiquidWaves(freqArray, bassLevel); break;
+      case 'animeaura': drawAnimeAura(freqArray, bassLevel); break;
+      case 'energywings': drawEnergyWings(freqArray, bassLevel); break;
+      case 'magiccircle': drawMagicCircle(freqArray, bassLevel); break;
+      case 'sakurapetals': drawSakuraPetals(freqArray, bassLevel); break;
+      case 'galaxyring': drawGalaxyRing(freqArray, bassLevel); break;
+      case 'powerburst': drawPowerBurst(freqArray, bassLevel); break;
+      case 'animeopening': drawAnimeOpening(freqArray, bassLevel, energy); break;
     }
+  }
 
-    function updatePlaylistUI() {
-      playlistSelect.innerHTML = '';
-      playlist.forEach((file, index) => {
-        const option = document.createElement('option');
-        option.value = index;
-        option.innerText = `${index + 1}. ${file.name}`;
-        playlistSelect.appendChild(option);
-      });
+
+  // ================= ANIME VISUAL MODES =================
+  const animeParticles = Array.from({length: 95}, () => ({
+    x: Math.random(), y: Math.random(), vx: (Math.random()-.5)*.0018,
+    vy: (Math.random()-.5)*.0018, size: 1 + Math.random()*3,
+    rot: Math.random()*Math.PI*2, spin: (Math.random()-.5)*.04
+  }));
+
+  function drawGlowCircle(x, y, radius, color, alpha = .8) {
+    ctx.save();
+    ctx.shadowBlur = 28;
+    ctx.shadowColor = color;
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI*2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawAnimeAura(freqArray, bassLevel) {
+    const cx = canvas.width/2, cy = canvas.height/2;
+    const pulse = bassLevel/255;
+    const base = Math.min(canvas.width, canvas.height)*.16;
+    for (let r=0; r<4; r++) {
+      const radius = base + r*26 + pulse*34;
+      drawGlowCircle(cx, cy, radius, getThemeColor(r*45, .28 + pulse*.18), .8);
     }
-
-    document.getElementById('folderInput').addEventListener('change', (e) => addFilesToPlaylist(e.target.files));
-    document.getElementById('audioFiles').addEventListener('change', (e) => addFilesToPlaylist(e.target.files));
-    playlistSelect.addEventListener('change', (e) => playTrack(parseInt(e.target.value)));
-
-    document.getElementById('nextBtn').addEventListener('click', () => {
-      if (playlist.length > 0) playTrack((currentTrackIndex + 1) % playlist.length);
-    });
-
-    document.getElementById('prevBtn').addEventListener('click', () => {
-      if (playlist.length > 0) playTrack((currentTrackIndex - 1 + playlist.length) % playlist.length);
-    });
-
-    audioPlayer.addEventListener('ended', () => {
-      if (playlist.length > 0) {
-        playTrack((currentTrackIndex + 1) % playlist.length);
-      }
-    });
-
-    function loadBgImage(file) {
-      if (!file) return;
-      bgContainer.style.backgroundImage = `url(${URL.createObjectURL(file)})`;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rotationAngle*.7);
+    ctx.beginPath();
+    const n=180;
+    for(let i=0;i<n;i++){
+      const a=i/n*Math.PI*2;
+      const v=amp(freqAt(freqArray, i*freqArray.length/n));
+      const rr=base+48+v*80+Math.sin(a*8+rotationAngle*2)*7;
+      const x=Math.cos(a)*rr, y=Math.sin(a)*rr;
+      i?ctx.lineTo(x,y):ctx.moveTo(x,y);
     }
-    document.getElementById('bgFile').addEventListener('change', (e) => loadBgImage(e.target.files[0]));
+    ctx.closePath();
+    ctx.lineWidth=2.5;
+    ctx.strokeStyle=getThemeColor(120,.9);
+    ctx.shadowBlur=18; ctx.shadowColor=ctx.strokeStyle; ctx.stroke();
+    ctx.restore();
+  }
 
-    /* LOGO UPLOADER HANDLER */
-    function loadLogoImage(file) {
-      if (!file) return;
-      logoImg.src = URL.createObjectURL(file);
-      hasCustomLogo = true;
-      updateLogoLayout();
-    }
-    document.getElementById('logoFile').addEventListener('change', (e) => loadLogoImage(e.target.files[0]));
-
-    window.addEventListener('dragover', (e) => { e.preventDefault(); dropOverlay.classList.add('active'); });
-    window.addEventListener('dragleave', (e) => { if (e.clientX === 0) dropOverlay.classList.remove('active'); });
-    window.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dropOverlay.classList.remove('active');
-      const files = e.dataTransfer.files;
-      if (files.length > 0) {
-        const bgFile = Array.from(files).find(f => f.type.startsWith('image/'));
-        if (bgFile) loadBgImage(bgFile);
-        addFilesToPlaylist(files);
-      }
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (e.code === 'Space') {
-        e.preventDefault();
-        audioPlayer.paused ? audioPlayer.play() : audioPlayer.pause();
-      } else if (e.code === 'KeyH') {
-        controlsWrapper.classList.toggle('hidden');
-        trackInfo.classList.toggle('hidden');
-      } else if (e.code === 'ArrowRight') {
-        audioPlayer.currentTime += 5;
-      } else if (e.code === 'ArrowLeft') {
-        audioPlayer.currentTime -= 5;
-      }
-    });
-
-    document.getElementById('fullBtn').addEventListener('click', () => {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen();
-      } else {
-        document.exitFullscreen();
-      }
-    });
-
-    document.getElementById('snapBtn').addEventListener('click', () => {
-      const link = document.createElement('a');
-      link.download = `Visualizer-Snapshot-${Date.now()}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-    });
-
-    audioPlayer.addEventListener('timeupdate', () => {
-      const cur = formatTime(audioPlayer.currentTime);
-      const dur = formatTime(audioPlayer.duration || 0);
-      trackTime.innerText = `${cur} / ${dur}`;
-    });
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
-    }
-
-    function draw() {
-      requestAnimationFrame(draw);
-
-      const bufferLength = analyser.fftSize;
-      const waveArray = new Uint8Array(bufferLength);
-      const freqArray = new Uint8Array(analyser.frequencyBinCount);
-
-      analyser.getByteTimeDomainData(waveArray);
-      analyser.getByteFrequencyData(freqArray);
-
-      let bassSum = 0;
-      for (let i = 0; i < 10; i++) bassSum += freqArray[i];
-      const rawBass = (bassSum / 10) * sensitivity;
-      const bassLevel = Math.min(255, rawBass);
-
-      if (bassLevel > 220) {
-        clipLed.classList.add('red');
-      } else {
-        clipLed.classList.remove('red');
-      }
-
-      const dynamicBrightness = 0.15 + (bassLevel / 255) * 0.75;
-      const dynamicBlur = 10 - (bassLevel / 255) * 6;
-      const dynamicScale = 1 + (bassLevel / 255) * 0.08;
-
-      bgContainer.style.filter = `blur(${dynamicBlur}px) brightness(${dynamicBrightness})`;
-      bgContainer.style.transform = `scale(${dynamicScale})`;
-
-      /* EFEK PULSA PADA LOGO CENTER SAAT BASS MEMUKUL */
-      if (hasCustomLogo && logoContainer.classList.contains('mode-center')) {
-        const logoScale = 1 + (bassLevel / 255) * 0.12;
-        logoContainer.style.transform = `translate(-50%, -50%) scale(${logoScale})`;
-      }
-
-      if (['particles', 'vortex', 'firering', 'hyperspace', 'plasma', 'blackhole', 'matrixrain', 'supernova', 'eqstars'].includes(currentMode)) {
-        ctx.fillStyle = 'rgba(5, 6, 8, 0.25)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      } else {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
-
-      drawDustParticles(bassLevel);
-      rotationAngle += 0.003 + (bassLevel / 255) * 0.015;
-
-      switch (currentMode) {
-        case 'waveform': drawWaveform(waveArray); break;
-        case 'circular': drawCircular(freqArray, bassLevel); break;
-        case 'bars': drawBars(freqArray); break;
-        case 'particles': drawParticles(freqArray, bassLevel); break;
-        case 'starburst': drawStarburst(freqArray, bassLevel); break;
-        case 'liquid': drawLiquid(freqArray, bassLevel); break;
-        case 'mirror': drawMirror(freqArray, bassLevel); break;
-        case 'spiral': drawSpiral(freqArray, bassLevel); break;
-        case 'hexagon': drawHexagon(freqArray, bassLevel); break;
-        case 'dna': drawDNA(freqArray, bassLevel); break;
-        case 'vortex': drawVortex(freqArray, bassLevel); break;
-        case 'lotus': drawLotus(freqArray, bassLevel); break;
-        case 'firering': drawFireRing(freqArray, bassLevel); break;
-        case 'radialbars': drawRadialBars(freqArray, bassLevel); break;
-        case 'cyberweb': drawCyberWeb(freqArray, bassLevel); break;
-        case 'plasma': drawPlasma(freqArray, bassLevel); break;
-        case 'hyperspace': drawHyperspace(freqArray, bassLevel); break;
-        case 'vinyl': drawVinyl(freqArray, bassLevel); break;
-        case 'dualwave': drawDualWave(waveArray); break;
-        case 'blackhole': drawBlackHole(freqArray, bassLevel); break;
-        case 'matrixrain': drawMatrixRain(freqArray, bassLevel); break;
-        case 'prism': drawPrism(freqArray, bassLevel); break;
-        case 'supernova': drawSupernova(freqArray, bassLevel); break;
-        case 'eqstars': drawEqStars(freqArray, bassLevel); break;
-        case 'liquidwaves': drawLiquidWaves(freqArray, bassLevel); break;
-      }
-    }
-
-    function drawDustParticles(bassLevel) {
-      dustParticles.forEach((p) => {
-        p.y += p.speedY * (1 + bassLevel / 100);
-        p.x += p.speedX;
-        if (p.y < 0) p.y = canvas.height;
-        if (p.x < 0) p.x = canvas.width;
-        if (p.x > canvas.width) p.x = 0;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity * (0.3 + bassLevel / 255)})`;
-        ctx.fill();
-      });
-    }
-
-    function drawWaveform(waveArray) {
-      ctx.lineWidth = 4; ctx.strokeStyle = getThemeColor(50);
-      ctx.shadowBlur = 15; ctx.shadowColor = ctx.strokeStyle;
+  function drawEnergyWings(freqArray, bassLevel) {
+    const cx=canvas.width/2, cy=canvas.height/2;
+    const pulse=bassLevel/255;
+    ctx.save();
+    ctx.translate(cx,cy);
+    for (const side of [-1,1]) {
       ctx.beginPath();
-      const sliceWidth = canvas.width / waveArray.length;
-      let x = 0;
-      for (let i = 0; i < waveArray.length; i++) {
-        const y = (waveArray[i] / 128.0) * (canvas.height / 2);
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        x += sliceWidth;
+      for(let i=0;i<90;i++){
+        const t=i/89;
+        const x=side*(25+t*Math.min(canvas.width*.40,420));
+        const v=amp(freqAt(freqArray, Math.floor(t*freqArray.length*.55)));
+        const y=-20 - Math.sin(t*Math.PI)*((55+v*110)*(1-pulse*.1));
+        const feather=Math.sin(t*Math.PI*5+rotationAngle*2)*8;
+        const px=x, py=y+feather;
+        i?ctx.lineTo(px,py):ctx.moveTo(px,py);
       }
-      ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.lineWidth=3;
+      ctx.strokeStyle=getThemeColor(side>0?35:310,.8);
+      ctx.shadowBlur=22; ctx.shadowColor=ctx.strokeStyle; ctx.stroke();
+      for(let j=0;j<9;j++){
+        const t=j/8;
+        const ex=side*(35+t*320), ey=-25-Math.sin(t*Math.PI)*(55+pulse*90);
+        ctx.beginPath(); ctx.moveTo(side*25,-10); ctx.lineTo(ex,ey);
+        ctx.lineWidth=1; ctx.globalAlpha=.35;
+        ctx.stroke();
+      }
     }
+    ctx.restore();
+  }
 
-    function drawCircular(freqArray, bassLevel) {
-      const cX = canvas.width / 2, cY = canvas.height / 2, radius = 100 + (bassLevel / 255) * 40;
-      ctx.save(); ctx.translate(cX, cY); ctx.rotate(rotationAngle);
-      for (let i = 0; i < 120; i++) {
-        const barH = ((freqArray[i] * sensitivity) / 255) * 130;
-        const angle = (i / 120) * Math.PI * 2;
-        const sX = Math.cos(angle) * radius, sY = Math.sin(angle) * radius;
-        const eX = Math.cos(angle) * (radius + barH), eY = Math.sin(angle) * (radius + barH);
-        ctx.beginPath(); ctx.moveTo(sX, sY); ctx.lineTo(eX, eY);
-        ctx.lineWidth = 3; ctx.strokeStyle = getThemeColor(i * 2); ctx.stroke();
-      }
+  function drawMagicCircle(freqArray, bassLevel) {
+    const cx=canvas.width/2, cy=canvas.height/2, p=bassLevel/255;
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate(rotationAngle*.35);
+    const R=Math.min(canvas.width,canvas.height)*.22+p*38;
+    for(let ring=0;ring<3;ring++){
+      const r=R-ring*28;
+      ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2);
+      ctx.setLineDash(ring===1?[5,10]:[]);
+      ctx.lineWidth=ring===0?3:1;
+      ctx.strokeStyle=getThemeColor(ring*70+20,.55+p*.25);
+      ctx.shadowBlur=16; ctx.shadowColor=ctx.strokeStyle; ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    const marks=18;
+    for(let i=0;i<marks;i++){
+      const a=i/marks*Math.PI*2;
+      const v=amp(freqAt(freqArray,i*freqArray.length/marks));
+      const r1=R-8, r2=R+15+v*32;
+      ctx.beginPath(); ctx.moveTo(Math.cos(a)*r1,Math.sin(a)*r1);
+      ctx.lineTo(Math.cos(a)*r2,Math.sin(a)*r2);
+      ctx.lineWidth=2; ctx.strokeStyle=getThemeColor(i*20,.75); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawSakuraPetals(freqArray, bassLevel) {
+    const p=bassLevel/255;
+    animeParticles.forEach((q,i)=>{
+      q.x += q.vx*(1+p*5); q.y += (.0005 + Math.abs(q.vy))*(1+p*4);
+      q.rot += q.spin;
+      if(q.y>1.05){q.y=-.05;q.x=Math.random();}
+      if(q.x<-.05)q.x=1.05; if(q.x>1.05)q.x=-.05;
+      const x=q.x*canvas.width, y=q.y*canvas.height;
+      const s=q.size*(1+p*1.8);
+      ctx.save(); ctx.translate(x,y); ctx.rotate(q.rot);
+      ctx.fillStyle=getThemeColor(325+i*3,.55+p*.3);
+      ctx.shadowBlur=10; ctx.shadowColor=ctx.fillStyle;
+      ctx.beginPath(); ctx.moveTo(0,-s); ctx.bezierCurveTo(s*1.5,-s*1.2,s*1.8,s*.5,0,s*1.4);
+      ctx.bezierCurveTo(-s*1.8,s*.5,-s*1.5,-s*1.2,0,-s); ctx.fill();
       ctx.restore();
+    });
+    drawAnimeAura(freqArray,bassLevel*.65);
+  }
+
+  function drawGalaxyRing(freqArray, bassLevel) {
+    const cx=canvas.width/2, cy=canvas.height/2, p=bassLevel/255;
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate(rotationAngle*.45);
+    const N=240;
+    for(let i=0;i<N;i++){
+      const a=i/N*Math.PI*2;
+      const v=amp(freqAt(freqArray,(i/N)*freqArray.length));
+      const r=100 + v*180 + Math.sin(a*5+rotationAngle)*18;
+      const x=Math.cos(a)*r, y=Math.sin(a)*r*.48;
+      ctx.beginPath(); ctx.arc(x,y,1.2+v*3,0,Math.PI*2);
+      ctx.fillStyle=getThemeColor(i*1.8,.18+v*.7);
+      ctx.fill();
     }
+    drawGlowCircle(0,0,65+p*30,getThemeColor(180,.75),.8);
+    ctx.restore();
+  }
 
-    function drawBars(freqArray) {
-      const barCount = 64, barW = (canvas.width / barCount) - 4;
-      let x = 2;
-      for (let i = 0; i < barCount; i++) {
-        const barH = ((freqArray[i * 2] * sensitivity) / 255) * (canvas.height * 0.65);
-        ctx.fillStyle = getThemeColor(i * 3);
-        ctx.fillRect(x, canvas.height - barH, barW, barH);
-        if (barH > peakArray[i]) peakArray[i] = barH; else peakArray[i] -= 2;
-        ctx.fillStyle = '#fff';
-        ctx.fillRect(x, canvas.height - peakArray[i] - 4, barW, 3);
-        x += barW + 4;
-      }
+  function drawPowerBurst(freqArray, bassLevel) {
+    const cx=canvas.width/2, cy=canvas.height/2, p=bassLevel/255;
+    const rays=96;
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate(rotationAngle);
+    for(let i=0;i<rays;i++){
+      const a=i/rays*Math.PI*2;
+      const v=amp(freqAt(freqArray,(i/rays)*freqArray.length));
+      const inner=35+p*25, outer=inner+18+v*230;
+      ctx.beginPath(); ctx.moveTo(Math.cos(a)*inner,Math.sin(a)*inner);
+      ctx.lineTo(Math.cos(a)*outer,Math.sin(a)*outer);
+      ctx.lineWidth=1+v*3;
+      ctx.strokeStyle=getThemeColor(i*4,.18+v*.8);
+      ctx.shadowBlur=18; ctx.shadowColor=ctx.strokeStyle; ctx.stroke();
     }
+    ctx.restore();
+  }
 
-    const mainParticles = Array.from({length: 120}, () => ({
-      x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
-      size: Math.random() * 3 + 1, sX: (Math.random() - 0.5) * 2, sY: (Math.random() - 0.5) * 2
-    }));
-
-    function drawParticles(freqArray, bassLevel) {
-      const speedMult = 1 + (bassLevel / 255) * 3;
-      mainParticles.forEach((p, i) => {
-        p.x += p.sX * speedMult; p.y += p.sY * speedMult;
-        if (p.x < 0 || p.x > canvas.width) p.sX *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.sY *= -1;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size * (1 + ((freqArray[i % 50] * sensitivity) / 255)), 0, Math.PI * 2);
-        ctx.fillStyle = getThemeColor(i * 4); ctx.fill();
-      });
+  function drawAnimeOpening(freqArray, bassLevel, energy) {
+    // Opening-style composition: cinematic scanlines, horizon glow, floating particles and a central aura.
+    const p=bassLevel/255, e=energy/255;
+    ctx.save();
+    ctx.fillStyle=`rgba(4,7,18,${.08+e*.08})`;
+    ctx.fillRect(0,canvas.height*.72,canvas.width,canvas.height*.28);
+    const horizon=canvas.height*.70;
+    const cx=canvas.width/2;
+    for(let i=0;i<18;i++){
+      const y=horizon+i*i*1.8;
+      ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(canvas.width,y);
+      ctx.lineWidth=1; ctx.strokeStyle=getThemeColor(i*12,.06+e*.08); ctx.stroke();
     }
-
-    function drawStarburst(freqArray, bassLevel) {
-      const cX = canvas.width / 2, cY = canvas.height / 2;
-      for (let i = 0; i < 90; i++) {
-        const angle = (i / 90) * Math.PI * 2;
-        const len = ((freqArray[i] * sensitivity) / 255) * (Math.max(canvas.width, canvas.height) * 0.5);
-        ctx.beginPath(); ctx.moveTo(cX, cY);
-        ctx.lineTo(cX + Math.cos(angle) * len, cY + Math.sin(angle) * len);
-        ctx.lineWidth = 2.5; ctx.strokeStyle = getThemeColor(i * 3); ctx.stroke();
-      }
+    for(let i=0;i<12;i++){
+      const x=cx+(i-6)*canvas.width*.13;
+      ctx.beginPath(); ctx.moveTo(cx,horizon); ctx.lineTo(x,canvas.height);
+      ctx.strokeStyle=getThemeColor(i*20,.08+e*.08); ctx.stroke();
     }
+    ctx.restore();
+    drawPowerBurst(freqArray,bassLevel*.75);
+    drawSakuraPetals(freqArray,bassLevel*.55);
+    ctx.save();
+    const vignette=ctx.createRadialGradient(cx,canvas.height*.48,20,cx,canvas.height*.48,Math.max(canvas.width,canvas.height)*.72);
+    vignette.addColorStop(0,'rgba(255,255,255,0)');
+    vignette.addColorStop(1,'rgba(0,0,10,.36)');
+    ctx.fillStyle=vignette; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.restore();
+  }
 
-    function drawLiquid(freqArray, bassLevel) {
-      const cX = canvas.width / 2, cY = canvas.height / 2, pts = 16, coords = [];
-      ctx.save(); ctx.translate(cX, cY); ctx.rotate(-rotationAngle * 0.5);
-      for (let i = 0; i < pts; i++) {
-        const angle = (i / pts) * Math.PI * 2;
-        const r = 120 + ((freqArray[i * 4] * sensitivity) / 255) * 90;
-        coords.push({ x: Math.cos(angle) * r, y: Math.sin(angle) * r });
-      }
+  function drawDustParticles(bassLevel) {
+    dustParticles.forEach(p => {
+      p.y += p.speedY * (1 + bassLevel / 160);
+      p.x += p.speedX;
+      if (p.y < 0) p.y = canvas.height;
+      if (p.x < 0) p.x = canvas.width;
+      if (p.x > canvas.width) p.x = 0;
       ctx.beginPath();
-      ctx.moveTo((coords[0].x + coords[pts - 1].x) / 2, (coords[0].y + coords[pts - 1].y) / 2);
-      for (let i = 0; i < pts; i++) {
-        const next = coords[(i + 1) % pts];
-        ctx.quadraticCurveTo(coords[i].x, coords[i].y, (coords[i].x + next.x) / 2, (coords[i].y + next.y) / 2);
-      }
-      ctx.fillStyle = getThemeColor(bassLevel); ctx.fill();
-      ctx.restore();
-    }
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${p.opacity * (0.25 + bassLevel / 300)})`;
+      ctx.fill();
+    });
+  }
 
-    function drawMirror(freqArray, bassLevel) {
-      const cX = canvas.width / 2, barCount = 48, barW = (cX / barCount) - 3;
-      for (let i = 0; i < barCount; i++) {
-        const barH = ((freqArray[i * 2] * sensitivity) / 255) * (canvas.height * 0.45);
-        ctx.fillStyle = getThemeColor(i * 4);
-        const y = (canvas.height - barH) / 2;
-        ctx.fillRect(cX + (i * (barW + 3)), y, barW, barH);
-        ctx.fillRect(cX - ((i + 1) * (barW + 3)), y, barW, barH);
-      }
+  function drawWaveform(waveArray) {
+    const cy = canvas.height / 2;
+    ctx.save();
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = getThemeColor(50);
+    ctx.shadowBlur = 14;
+    ctx.shadowColor = ctx.strokeStyle;
+    ctx.beginPath();
+    for (let i = 0; i < waveArray.length; i++) {
+      const x = (i / (waveArray.length - 1)) * canvas.width;
+      const y = cy + waveSample(waveArray, i) * canvas.height * 0.34;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
+    ctx.stroke();
+    ctx.restore();
+  }
 
-    function drawSpiral(freqArray, bassLevel) {
-      const cX = canvas.width / 2, cY = canvas.height / 2;
-      ctx.save(); ctx.translate(cX, cY); ctx.rotate(rotationAngle * 1.5);
-      const totalPoints = 150;
+  function drawCircular(freqArray, bassLevel) {
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    const radius = Math.min(canvas.width, canvas.height) * 0.12 + bassLevel * 0.08;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rotationAngle);
+    for (let i = 0; i < 160; i++) {
+      const v = amp(freqAt(freqArray, i * 2.5));
+      const barH = 8 + v * Math.min(canvas.width, canvas.height) * 0.22;
+      const a = (i / 160) * Math.PI * 2;
       ctx.beginPath();
-      for (let i = 0; i < totalPoints; i++) {
-        const angle = i * 0.15;
-        const freqVal = ((freqArray[i % freqArray.length] * sensitivity) / 255);
-        const radius = (i * 2.5) + (freqVal * 50);
-        const x = Math.cos(angle) * radius, y = Math.sin(angle) * radius;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.lineWidth = 3; ctx.strokeStyle = getThemeColor(bassLevel);
-      ctx.shadowBlur = 10; ctx.shadowColor = ctx.strokeStyle; ctx.stroke(); ctx.shadowBlur = 0;
-      ctx.restore();
-    }
-
-    function drawHexagon(freqArray, bassLevel) {
-      const cX = canvas.width / 2, cY = canvas.height / 2, layers = 5;
-      ctx.save(); ctx.translate(cX, cY); ctx.rotate(rotationAngle * 0.5);
-      for (let l = 0; l < layers; l++) {
-        const baseRadius = 60 + (l * 45) + ((bassLevel / 255) * 20);
-        ctx.beginPath();
-        for (let i = 0; i < 6; i++) {
-          const angle = (i / 6) * Math.PI * 2;
-          const freqVal = ((freqArray[(l * 10 + i) % freqArray.length] * sensitivity) / 255);
-          const r = baseRadius + (freqVal * 40);
-          const x = Math.cos(angle) * r, y = Math.sin(angle) * r;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.closePath();
-        ctx.lineWidth = 2 + l; ctx.strokeStyle = getThemeColor(l * 30 + bassLevel); ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    function drawDNA(freqArray, bassLevel) {
-      const count = 50, spacing = canvas.width / count, centerY = canvas.height / 2;
-      ctx.lineWidth = 3;
-      for (let i = 0; i < count; i++) {
-        const x = i * spacing;
-        const freqVal = ((freqArray[i * 2] * sensitivity) / 255);
-        const waveOffset = Math.sin(rotationAngle * 2 + (i * 0.2)) * (60 + freqVal * 80);
-        const y1 = centerY + waveOffset, y2 = centerY - waveOffset;
-        ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2);
-        ctx.strokeStyle = getThemeColor(i * 5, 0.4); ctx.stroke();
-        ctx.beginPath(); ctx.arc(x, y1, 4 + (freqVal * 4), 0, Math.PI * 2);
-        ctx.fillStyle = getThemeColor(i * 4); ctx.fill();
-        ctx.beginPath(); ctx.arc(x, y2, 4 + (freqVal * 4), 0, Math.PI * 2);
-        ctx.fillStyle = getThemeColor(i * 4 + 180); ctx.fill();
-      }
-    }
-
-    function drawVortex(freqArray, bassLevel) {
-      const cX = canvas.width / 2, cY = canvas.height / 2, rings = 12;
-      ctx.save(); ctx.translate(cX, cY); ctx.rotate(rotationAngle);
-      for (let r = rings; r > 0; r--) {
-        const radius = r * 35 + ((bassLevel / 255) * 25), pts = 32;
-        ctx.beginPath();
-        for (let i = 0; i < pts; i++) {
-          const angle = (i / pts) * Math.PI * 2;
-          const freqVal = ((freqArray[(r * i) % freqArray.length] * sensitivity) / 255);
-          const currentR = radius + (freqVal * 30);
-          const x = Math.cos(angle) * currentR, y = Math.sin(angle) * currentR;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.closePath();
-        ctx.lineWidth = 1.5 + (r * 0.2); ctx.strokeStyle = getThemeColor(r * 25 + bassLevel, 0.7); ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    function drawLotus(freqArray, bassLevel) {
-      const cX = canvas.width / 2, cY = canvas.height / 2, petals = 24;
-      ctx.save(); ctx.translate(cX, cY); ctx.rotate(-rotationAngle * 0.8);
-      for (let i = 0; i < petals; i++) {
-        const angle = (i / petals) * Math.PI * 2;
-        const freqVal = ((freqArray[i * 4] * sensitivity) / 255);
-        const length = 90 + (freqVal * 160);
-        ctx.save(); ctx.rotate(angle);
-        ctx.beginPath(); ctx.moveTo(0, 0);
-        ctx.quadraticCurveTo(30, length / 2, 0, length);
-        ctx.quadraticCurveTo(-30, length / 2, 0, 0);
-        ctx.fillStyle = getThemeColor(i * 15, 0.4 + (freqVal * 0.4)); ctx.fill();
-        ctx.lineWidth = 2; ctx.strokeStyle = getThemeColor(i * 15); ctx.stroke();
-        ctx.restore();
-      }
-      ctx.restore();
-    }
-
-    const debrisParticles = Array.from({length: 40}, () => ({
-      angle: Math.random() * Math.PI * 2, dist: Math.random() * 150 + 50, speed: Math.random() * 3 + 1, size: Math.random() * 3 + 1
-    }));
-
-    function drawFireRing(freqArray, bassLevel) {
-      const cX = canvas.width / 2, cY = canvas.height / 2, baseRadius = 110 + (bassLevel / 255) * 50;
-      ctx.beginPath();
-      const points = 90;
-      for (let i = 0; i < points; i++) {
-        const angle = (i / points) * Math.PI * 2;
-        const freqVal = ((freqArray[i % freqArray.length] * sensitivity) / 255);
-        const r = baseRadius + (freqVal * 80);
-        const x = cX + Math.cos(angle) * r, y = cY + Math.sin(angle) * r;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.lineWidth = 4; ctx.strokeStyle = getThemeColor(bassLevel);
-      ctx.shadowBlur = 20; ctx.shadowColor = ctx.strokeStyle; ctx.stroke(); ctx.shadowBlur = 0;
-
-      debrisParticles.forEach((p, idx) => {
-        p.dist += p.speed * (1 + bassLevel / 100);
-        if (p.dist > Math.max(canvas.width, canvas.height) / 2) { p.dist = baseRadius; p.angle = Math.random() * Math.PI * 2; }
-        const x = cX + Math.cos(p.angle) * p.dist, y = cY + Math.sin(p.angle) * p.dist;
-        ctx.beginPath(); ctx.arc(x, y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = getThemeColor(idx * 10); ctx.fill();
-      });
-    }
-
-    function drawRadialBars(freqArray, bassLevel) {
-      const cX = canvas.width / 2, cY = canvas.height / 2, count = 64, innerRadius = 80 + (bassLevel / 255) * 30;
-      ctx.save(); ctx.translate(cX, cY); ctx.rotate(rotationAngle * 0.5);
-      for (let i = 0; i < count; i++) {
-        const angle = (i / count) * Math.PI * 2;
-        const barH = ((freqArray[i * 2] * sensitivity) / 255) * 150;
-        const x1 = Math.cos(angle) * innerRadius, y1 = Math.sin(angle) * innerRadius;
-        const x2 = Math.cos(angle) * (innerRadius + barH), y2 = Math.sin(angle) * (innerRadius + barH);
-        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
-        ctx.lineWidth = 4; ctx.strokeStyle = getThemeColor(i * 5); ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    function drawCyberWeb(freqArray, bassLevel) {
-      const cX = canvas.width / 2, cY = canvas.height / 2, rings = 6, sides = 8;
-      ctx.save(); ctx.translate(cX, cY); ctx.rotate(rotationAngle);
-      for (let r = 1; r <= rings; r++) {
-        const radius = r * 35 + ((bassLevel / 255) * 15);
-        ctx.beginPath();
-        for (let i = 0; i <= sides; i++) {
-          const angle = (i / sides) * Math.PI * 2;
-          const freqVal = ((freqArray[(r * i) % freqArray.length] * sensitivity) / 255);
-          const curR = radius + (freqVal * 25);
-          const x = Math.cos(angle) * curR, y = Math.sin(angle) * curR;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.closePath();
-        ctx.lineWidth = 2; ctx.strokeStyle = getThemeColor(r * 40 + bassLevel, 0.7); ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    function drawPlasma(freqArray, bassLevel) {
-      const cX = canvas.width / 2, cY = canvas.height / 2, lines = 30;
-      ctx.lineWidth = 2;
-      for (let i = 0; i < lines; i++) {
-        const angle = (i / lines) * Math.PI * 2 + rotationAngle;
-        const freqVal = ((freqArray[i * 3] * sensitivity) / 255);
-        const len = 100 + (freqVal * 250);
-        const endX = cX + Math.cos(angle) * len;
-        const endY = cY + Math.sin(angle) * len;
-        ctx.beginPath(); ctx.moveTo(cX, cY);
-        ctx.lineTo(endX + (Math.random() - 0.5) * 20, endY + (Math.random() - 0.5) * 20);
-        ctx.strokeStyle = getThemeColor(i * 12, 0.8);
-        ctx.shadowBlur = 15; ctx.shadowColor = ctx.strokeStyle; ctx.stroke(); ctx.shadowBlur = 0;
-      }
-    }
-
-    const stars = Array.from({length: 80}, () => ({
-      x: (Math.random() - 0.5) * window.innerWidth, y: (Math.random() - 0.5) * window.innerHeight, z: Math.random() * window.innerWidth
-    }));
-
-    function drawHyperspace(freqArray, bassLevel) {
-      const cX = canvas.width / 2, cY = canvas.height / 2, speed = 4 + (bassLevel / 255) * 12;
-      stars.forEach((star, i) => {
-        star.z -= speed;
-        if (star.z <= 0) star.z = window.innerWidth;
-        const k = 300 / star.z, px = star.x * k + cX, py = star.y * k + cY;
-        if (px >= 0 && px <= window.innerWidth && py >= 0 && py <= window.innerHeight) {
-          const size = Math.max(1, (1 - star.z / window.innerWidth) * 4);
-          ctx.beginPath(); ctx.arc(px, py, size, 0, Math.PI * 2);
-          ctx.fillStyle = getThemeColor(i * 5); ctx.fill();
-        }
-      });
-    }
-
-    function drawVinyl(freqArray, bassLevel) {
-      const cX = canvas.width / 2, cY = canvas.height / 2, radius = 140 + (bassLevel / 255) * 20;
-      ctx.save(); ctx.translate(cX, cY); ctx.rotate(rotationAngle * 2);
-      ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI * 2);
-      ctx.fillStyle = '#111'; ctx.fill();
-      ctx.lineWidth = 3; ctx.strokeStyle = getThemeColor(bassLevel); ctx.stroke();
-      for (let r = 40; r < radius - 20; r += 12) {
-        ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,0.1)'; ctx.stroke();
-      }
-      ctx.beginPath(); ctx.arc(0, 0, 45, 0, Math.PI * 2);
-      ctx.fillStyle = getThemeColor(50); ctx.fill();
-      ctx.restore();
-    }
-
-    function drawDualWave(waveArray) {
-      const centerY = canvas.height / 2;
-      ctx.lineWidth = 3; ctx.shadowBlur = 10;
-      ctx.strokeStyle = getThemeColor(0); ctx.shadowColor = ctx.strokeStyle;
-      ctx.beginPath();
-      let sliceW = canvas.width / waveArray.length, x = 0;
-      for (let i = 0; i < waveArray.length; i++) {
-        const y = centerY - ((waveArray[i] / 128.0) * (canvas.height / 4));
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        x += sliceW;
-      }
+      ctx.moveTo(Math.cos(a) * radius, Math.sin(a) * radius);
+      ctx.lineTo(Math.cos(a) * (radius + barH), Math.sin(a) * (radius + barH));
+      ctx.lineWidth = 2 + v * 2;
+      ctx.strokeStyle = getThemeColor(i * 2.4, 0.45 + v * 0.55);
       ctx.stroke();
     }
+    ctx.restore();
+  }
 
-    function drawBlackHole(freqArray, bassLevel) {
-      const cX = canvas.width / 2, cY = canvas.height / 2, radius = 50 + (bassLevel / 255) * 20;
-      ctx.beginPath(); ctx.arc(cX, cY, radius, 0, Math.PI * 2);
-      ctx.fillStyle = '#000'; ctx.fill();
-      ctx.lineWidth = 3; ctx.strokeStyle = getThemeColor(bassLevel);
-      ctx.shadowBlur = 25; ctx.shadowColor = ctx.strokeStyle; ctx.stroke(); ctx.shadowBlur = 0;
+  function drawBars(freqArray) {
+    const count = 72, gap = 4;
+    const barW = Math.max(2, (canvas.width - gap * (count + 1)) / count);
+    for (let i = 0; i < count; i++) {
+      const v = amp(freqAt(freqArray, i * freqArray.length / count * 0.72));
+      const h = Math.max(2, v * canvas.height * 0.68);
+      const x = gap + i * (barW + gap);
+      const y = canvas.height - h;
+      ctx.fillStyle = getThemeColor(i * 4, 0.65 + v * 0.35);
+      ctx.fillRect(x, y, barW, h);
+      peakArray[i] = Math.max(h, peakArray[i] - 1.5);
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.fillRect(x, canvas.height - peakArray[i] - 4, barW, 3);
     }
+  }
 
-    function drawMatrixRain(freqArray, bassLevel) {
-      ctx.fillStyle = getThemeColor(120);
-      ctx.font = '16px monospace';
-      for (let i = 0; i < 20; i++) {
-        const x = (i * 60 + (rotationAngle * 50)) % canvas.width;
-        const y = (Math.sin(i + rotationAngle) * canvas.height * 0.5) + canvas.height / 2;
-        ctx.fillText(String.fromCharCode(0x30A0 + Math.floor(Math.random() * 96)), x, y);
-      }
-    }
-
-    function drawPrism(freqArray, bassLevel) {
-      const cX = canvas.width / 2, cY = canvas.height / 2, size = 100 + (bassLevel / 255) * 30;
-      ctx.save(); ctx.translate(cX, cY); ctx.rotate(-rotationAngle);
+  function drawParticles(freqArray, bassLevel) {
+    const speed = 0.4 + bassLevel / 100;
+    mainParticles.forEach((p, i) => {
+      const v = amp(freqAt(freqArray, i * 7));
+      p.x += p.sX * speed;
+      p.y += p.sY * speed;
+      if (p.x < 0 || p.x > canvas.width) p.sX *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.sY *= -1;
       ctx.beginPath();
-      for (let i = 0; i < 3; i++) {
-        const angle = (i / 3) * Math.PI * 2;
-        const x = Math.cos(angle) * size, y = Math.sin(angle) * size;
+      ctx.arc(p.x, p.y, p.size * (0.8 + v * 2.2), 0, Math.PI * 2);
+      ctx.fillStyle = getThemeColor(i * 3, 0.3 + v * 0.7);
+      ctx.fill();
+    });
+  }
+
+  function drawStarburst(freqArray, bassLevel) {
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    const maxLen = Math.hypot(canvas.width, canvas.height) * 0.48;
+    for (let i = 0; i < 120; i++) {
+      const v = amp(freqAt(freqArray, i * 2));
+      const a = i / 120 * Math.PI * 2 + rotationAngle * 0.35;
+      const len = 20 + v * maxLen;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len);
+      ctx.lineWidth = 1 + v * 2.5;
+      ctx.strokeStyle = getThemeColor(i * 3, 0.25 + v * 0.75);
+      ctx.stroke();
+    }
+  }
+
+  function drawLiquid(freqArray, bassLevel) {
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    const pts = 64;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-rotationAngle * 0.35);
+    ctx.beginPath();
+    for (let i = 0; i <= pts; i++) {
+      const a = i / pts * Math.PI * 2;
+      const v = amp(freqAt(freqArray, i * freqArray.length / pts * 0.7));
+      const r = Math.min(canvas.width, canvas.height) * 0.13 + v * 150 + bassLevel * 0.08;
+      const x = Math.cos(a) * r, y = Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = getThemeColor(bassLevel, 0.22);
+    ctx.strokeStyle = getThemeColor(30, 0.9);
+    ctx.lineWidth = 3;
+    ctx.shadowBlur = 20;
+    ctx.shadowColor = ctx.strokeStyle;
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawMirror(freqArray, bassLevel) {
+    const cy = canvas.height / 2, count = 64, half = canvas.width / 2;
+    const gap = 3, barW = Math.max(2, (half - gap * (count + 1)) / count);
+    for (let i = 0; i < count; i++) {
+      const v = amp(freqAt(freqArray, i * 1.8));
+      const h = 5 + v * canvas.height * 0.42;
+      const xR = half + gap + i * (barW + gap);
+      const xL = half - gap - (i + 1) * (barW + gap);
+      const y = cy - h;
+      ctx.fillStyle = getThemeColor(i * 4, 0.45 + v * 0.55);
+      ctx.fillRect(xR, y, barW, h * 2);
+      ctx.fillRect(xL, y, barW, h * 2);
+    }
+  }
+
+  function drawSpiral(freqArray, bassLevel) {
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rotationAngle * 1.2);
+    ctx.beginPath();
+    for (let i = 0; i < 300; i++) {
+      const a = i * 0.16;
+      const v = amp(freqAt(freqArray, i * 1.4));
+      const r = 4 + i * 1.25 + v * 70;
+      const x = Math.cos(a) * r, y = Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = getThemeColor(bassLevel, 0.9);
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = ctx.strokeStyle;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawHexagon(freqArray, bassLevel) {
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rotationAngle * 0.45);
+    for (let layer = 0; layer < 7; layer++) {
+      const base = 45 + layer * 42 + bassLevel * 0.05;
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = i / 6 * Math.PI * 2 - Math.PI / 6;
+        const v = amp(freqAt(freqArray, layer * 13 + i * 5));
+        const r = base + v * 55;
+        const x = Math.cos(a) * r, y = Math.sin(a) * r;
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.closePath();
-      ctx.lineWidth = 3; ctx.strokeStyle = getThemeColor(60); ctx.stroke();
+      ctx.lineWidth = 1.5 + layer * 0.5;
+      ctx.strokeStyle = getThemeColor(layer * 40 + bassLevel, 0.35 + layer * 0.08);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawDNA(freqArray, bassLevel) {
+    const cx = canvas.width / 2, spacing = canvas.width / 70;
+    const center = canvas.height / 2, amplitude = Math.min(canvas.height * 0.25, 180);
+    ctx.lineWidth = 2.5;
+    for (let strand = 0; strand < 2; strand++) {
+      ctx.beginPath();
+      for (let i = 0; i < 70; i++) {
+        const x = i * spacing;
+        const v = amp(freqAt(freqArray, i * 2));
+        const phase = rotationAngle * 2 + i * 0.22 + strand * Math.PI;
+        const y = center + Math.sin(phase) * (amplitude + v * 50);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = getThemeColor(strand * 180 + bassLevel, 0.9);
+      ctx.stroke();
+    }
+    for (let i = 0; i < 70; i += 4) {
+      const x = i * spacing;
+      const v = amp(freqAt(freqArray, i * 2));
+      const y1 = center + Math.sin(rotationAngle * 2 + i * 0.22) * (amplitude + v * 50);
+      const y2 = center + Math.sin(rotationAngle * 2 + i * 0.22 + Math.PI) * (amplitude + v * 50);
+      ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2);
+      ctx.strokeStyle = getThemeColor(i * 5, 0.35 + v * 0.5);
+      ctx.stroke();
+    }
+  }
+
+  function drawVortex(freqArray, bassLevel) {
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rotationAngle);
+    for (let ring = 1; ring <= 16; ring++) {
+      const radius = ring * Math.min(canvas.width, canvas.height) * 0.035;
+      ctx.beginPath();
+      for (let i = 0; i <= 80; i++) {
+        const a = i / 80 * Math.PI * 2;
+        const v = amp(freqAt(freqArray, ring * 11 + i * 2));
+        const r = radius + v * 25;
+        const x = Math.cos(a) * r, y = Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = getThemeColor(ring * 22 + bassLevel, 0.25 + ring / 22);
+      ctx.lineWidth = 1.5 + ring * 0.08;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawLotus(freqArray, bassLevel) {
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    const petals = 28;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-rotationAngle * 0.65);
+    for (let i = 0; i < petals; i++) {
+      const a = i / petals * Math.PI * 2;
+      const v = amp(freqAt(freqArray, i * 4));
+      const len = 70 + v * 180 + bassLevel * 0.08;
+      ctx.save();
+      ctx.rotate(a);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(30, len * 0.28, 55, len * 0.78, 0, len);
+      ctx.bezierCurveTo(-55, len * 0.78, -30, len * 0.28, 0, 0);
+      ctx.fillStyle = getThemeColor(i * 13, 0.12 + v * 0.28);
+      ctx.strokeStyle = getThemeColor(i * 13, 0.55 + v * 0.45);
+      ctx.fill(); ctx.stroke();
       ctx.restore();
     }
+    ctx.restore();
+  }
 
-    function drawSupernova(freqArray, bassLevel) {
-      const cX = canvas.width / 2, cY = canvas.height / 2;
-      ctx.beginPath(); ctx.arc(cX, cY, 20 + bassLevel, 0, Math.PI * 2);
-      ctx.fillStyle = getThemeColor(30, 0.3 + (bassLevel / 255)); ctx.fill();
+  function drawFireRing(freqArray, bassLevel) {
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    const base = Math.min(canvas.width, canvas.height) * 0.14 + bassLevel * 0.07;
+    ctx.beginPath();
+    for (let i = 0; i <= 180; i++) {
+      const a = i / 180 * Math.PI * 2;
+      const v = amp(freqAt(freqArray, i * 1.4));
+      const r = base + v * 110 + Math.sin(i * 0.7 + rotationAngle * 8) * (8 + v * 12);
+      const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
+    ctx.strokeStyle = getThemeColor(bassLevel, 0.9);
+    ctx.lineWidth = 4;
+    ctx.shadowBlur = 24; ctx.shadowColor = ctx.strokeStyle;
+    ctx.stroke(); ctx.shadowBlur = 0;
 
-    function drawEqStars(freqArray, bassLevel) {
-      const cX = canvas.width / 2, cY = canvas.height / 2;
-      for (let i = 0; i < 50; i++) {
-        const angle = (i / 50) * Math.PI * 2 + rotationAngle;
-        const dist = 80 + ((freqArray[i] * sensitivity) / 255) * 150;
-        const x = cX + Math.cos(angle) * dist, y = cY + Math.sin(angle) * dist;
-        ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2);
-        ctx.fillStyle = getThemeColor(i * 7); ctx.fill();
+    debrisParticles.forEach((p, i) => {
+      p.dist += p.speed * (0.7 + bassLevel / 90);
+      p.angle += 0.003 + i * 0.0002;
+      if (p.dist > Math.max(canvas.width, canvas.height) * 0.52) {
+        p.dist = base;
+        p.angle = Math.random() * Math.PI * 2;
       }
-    }
+      const x = cx + Math.cos(p.angle) * p.dist;
+      const y = cy + Math.sin(p.angle) * p.dist;
+      const v = amp(freqAt(freqArray, i * 5));
+      ctx.beginPath(); ctx.arc(x, y, p.size + v * 4, 0, Math.PI * 2);
+      ctx.fillStyle = getThemeColor(i * 9 + bassLevel, 0.5 + v * 0.5);
+      ctx.fill();
+    });
+  }
 
-    function drawLiquidWaves(freqArray, bassLevel) {
-      const centerY = canvas.height / 2;
+  function drawRadialBars(freqArray, bassLevel) {
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    const count = 96;
+    const inner = Math.min(canvas.width, canvas.height) * 0.12 + bassLevel * 0.04;
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(rotationAngle * 0.5);
+    for (let i = 0; i < count; i++) {
+      const a = i / count * Math.PI * 2;
+      const v = amp(freqAt(freqArray, i * 2.2));
+      const outer = inner + 15 + v * Math.min(canvas.width, canvas.height) * 0.24;
       ctx.beginPath();
-      ctx.moveTo(0, centerY);
-      for (let x = 0; x < canvas.width; x += 10) {
-        const freqVal = ((freqArray[(x / 10) % freqArray.length] * sensitivity) / 255);
-        const y = centerY + Math.sin(x * 0.01 + rotationAngle * 3) * (30 + freqVal * 50);
-        ctx.lineTo(x, y);
-      }
-      ctx.lineWidth = 2; ctx.strokeStyle = getThemeColor(90); ctx.stroke();
+      ctx.moveTo(Math.cos(a) * inner, Math.sin(a) * inner);
+      ctx.lineTo(Math.cos(a) * outer, Math.sin(a) * outer);
+      ctx.lineWidth = 3 + v * 2;
+      ctx.strokeStyle = getThemeColor(i * 3.5, 0.45 + v * 0.55);
+      ctx.stroke();
     }
-  </script>
+    ctx.restore();
+  }
+
+  function drawCyberWeb(freqArray, bassLevel) {
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    const sides = 12, rings = 8;
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(rotationAngle * 0.3);
+    const points = [];
+    for (let r = 1; r <= rings; r++) {
+      const row = [];
+      for (let i = 0; i < sides; i++) {
+        const a = i / sides * Math.PI * 2;
+        const v = amp(freqAt(freqArray, r * 9 + i * 3));
+        const rad = r * 38 + v * 35;
+        row.push({x: Math.cos(a) * rad, y: Math.sin(a) * rad, v});
+      }
+      points.push(row);
+    }
+    for (let r = 0; r < rings; r++) {
+      for (let i = 0; i < sides; i++) {
+        const p = points[r][i], next = points[r][(i + 1) % sides];
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(next.x, next.y);
+        ctx.strokeStyle = getThemeColor(r * 25 + i * 7 + bassLevel, 0.25 + p.v * 0.6);
+        ctx.lineWidth = 1.5; ctx.stroke();
+        if (r > 0) {
+          const q = points[r - 1][i];
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawPlasma(freqArray, bassLevel) {
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    for (let i = 0; i < 42; i++) {
+      const a = i / 42 * Math.PI * 2 + rotationAngle;
+      const v = amp(freqAt(freqArray, i * 4));
+      const len = 70 + v * Math.hypot(canvas.width, canvas.height) * 0.32;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      let px = cx, py = cy;
+      for (let s = 1; s <= 7; s++) {
+        const t = s / 7, d = len * t;
+        const wobble = Math.sin(s * 2.4 + rotationAngle * 8 + i) * (5 + v * 16);
+        px = cx + Math.cos(a) * d + Math.cos(a + Math.PI / 2) * wobble;
+        py = cy + Math.sin(a) * d + Math.sin(a + Math.PI / 2) * wobble;
+        ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = getThemeColor(i * 9, 0.25 + v * 0.75);
+      ctx.lineWidth = 1.5 + v * 2;
+      ctx.shadowBlur = 12; ctx.shadowColor = ctx.strokeStyle;
+      ctx.stroke(); ctx.shadowBlur = 0;
+    }
+  }
+
+  function drawHyperspace(freqArray, bassLevel) {
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    const speed = 3 + bassLevel / 18;
+    stars.forEach((star, i) => {
+      star.z -= speed;
+      if (star.z < 1) {
+        star.z = Math.max(canvas.width, canvas.height);
+        star.x = (Math.random() - 0.5) * canvas.width;
+        star.y = (Math.random() - 0.5) * canvas.height;
+      }
+      const k = 420 / star.z;
+      const px = star.x * k + cx, py = star.y * k + cy;
+      const v = amp(freqAt(freqArray, i * 5));
+      if (px >= 0 && px <= canvas.width && py >= 0 && py <= canvas.height) {
+        const size = Math.max(1, (1 - star.z / Math.max(canvas.width, canvas.height)) * 7) + v * 3;
+        ctx.beginPath(); ctx.arc(px, py, size, 0, Math.PI * 2);
+        ctx.fillStyle = getThemeColor(i * 4, 0.4 + v * 0.6);
+        ctx.fill();
+      }
+    });
+  }
+
+  function drawVinyl(freqArray, bassLevel) {
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    const radius = Math.min(canvas.width, canvas.height) * 0.19 + bassLevel * 0.04;
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(rotationAngle * 2);
+    ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI * 2);
+    ctx.fillStyle = '#111'; ctx.fill();
+    ctx.strokeStyle = getThemeColor(bassLevel, 0.9); ctx.lineWidth = 4; ctx.stroke();
+    for (let r = 35; r < radius - 8; r += 12) {
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 1; ctx.stroke();
+    }
+    for (let i = 0; i < 64; i++) {
+      const a = i / 64 * Math.PI * 2;
+      const v = amp(freqAt(freqArray, i * 3));
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * (radius + 3), Math.sin(a) * (radius + 3));
+      ctx.lineTo(Math.cos(a) * (radius + 8 + v * 28), Math.sin(a) * (radius + 8 + v * 28));
+      ctx.strokeStyle = getThemeColor(i * 5, 0.4 + v * 0.6);
+      ctx.lineWidth = 2; ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(0, 0, 46, 0, Math.PI * 2);
+    ctx.fillStyle = getThemeColor(50, 0.85); ctx.fill();
+    ctx.restore();
+  }
+
+  // FIX: Dual Wave benar-benar memiliki dua waveform, satu di atas dan satu di bawah.
+  function drawDualWave(waveArray, bassLevel) {
+    const center = canvas.height / 2;
+    const separation = Math.min(canvas.height * 0.24, 180);
+    const scale = Math.min(canvas.height * 0.18, 140);
+    ctx.save();
+    ctx.lineWidth = 3;
+    ctx.shadowBlur = 14;
+    for (let layer = 0; layer < 2; layer++) {
+      const sign = layer === 0 ? -1 : 1;
+      const baseY = center + sign * separation;
+      ctx.beginPath();
+      for (let i = 0; i < waveArray.length; i++) {
+        const x = i / (waveArray.length - 1) * canvas.width;
+        const sample = waveSample(waveArray, i);
+        const y = baseY + sign * sample * scale;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = getThemeColor(layer * 180 + bassLevel, 0.95);
+      ctx.shadowColor = ctx.strokeStyle;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawBlackHole(freqArray, bassLevel) {
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    const base = Math.min(canvas.width, canvas.height) * 0.07 + bassLevel * 0.04;
+    for (let ring = 0; ring < 3; ring++) {
+      ctx.beginPath();
+      for (let i = 0; i <= 160; i++) {
+        const a = i / 160 * Math.PI * 2 + rotationAngle * (1.2 + ring * 0.3);
+        const v = amp(freqAt(freqArray, i * 1.7 + ring * 30));
+        const r = base * (1.5 + ring * 0.55) + v * (35 + ring * 20);
+        const x = cx + Math.cos(a) * r * (1 + ring * 0.12);
+        const y = cy + Math.sin(a) * r * (0.55 + ring * 0.12);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = getThemeColor(ring * 80 + bassLevel, 0.45 + ring * 0.15);
+      ctx.lineWidth = 3 + ring; ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(cx, cy, base, 0, Math.PI * 2);
+    ctx.fillStyle = '#000'; ctx.fill();
+    ctx.strokeStyle = getThemeColor(bassLevel, 0.9);
+    ctx.lineWidth = 3; ctx.stroke();
+  }
+
+  function drawMatrixRain(freqArray, bassLevel) {
+    ctx.font = '16px monospace';
+    matrixColumns.forEach((col, i) => {
+      const v = amp(freqAt(freqArray, i * 7));
+      col.y += col.speed * (1 + v * 2);
+      if (col.y > canvas.height + 100) col.y = -Math.random() * 300;
+      for (let j = 0; j < col.length; j++) {
+        const y = col.y - j * 18;
+        if (y < 0 || y > canvas.height) continue;
+        const alpha = Math.max(0.05, 0.8 - j / col.length);
+        ctx.fillStyle = getThemeColor(120 + i * 2, alpha * (0.5 + v * 0.5));
+        ctx.fillText(String.fromCharCode(0x30A0 + Math.floor(Math.random() * 96)), col.x, y);
+      }
+    });
+  }
+
+  function drawPrism(freqArray, bassLevel) {
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    const size = Math.min(canvas.width, canvas.height) * 0.17 + bassLevel * 0.08;
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-rotationAngle * 0.7);
+    const pts = [
+      [0, -size], [size * 0.9, size * 0.55], [-size * 0.9, size * 0.55]
+    ];
+    ctx.beginPath();
+    pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+    ctx.closePath();
+    ctx.fillStyle = getThemeColor(50, 0.12);
+    ctx.strokeStyle = getThemeColor(50 + bassLevel, 0.95);
+    ctx.lineWidth = 4; ctx.fill(); ctx.stroke();
+    for (let i = 0; i < 3; i++) {
+      const v = amp(freqAt(freqArray, i * 20));
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(pts[i][0] * (0.7 + v * 0.25), pts[i][1] * (0.7 + v * 0.25));
+      ctx.strokeStyle = getThemeColor(i * 120 + bassLevel, 0.7);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawSupernova(freqArray, bassLevel) {
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    const maxR = Math.min(canvas.width, canvas.height) * 0.48;
+    for (let i = 0; i < 90; i++) {
+      const v = amp(freqAt(freqArray, i * 2.5));
+      const a = i / 90 * Math.PI * 2 + rotationAngle;
+      const r = 35 + v * maxR;
+      ctx.beginPath(); ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+      ctx.strokeStyle = getThemeColor(i * 4 + bassLevel, 0.18 + v * 0.8);
+      ctx.lineWidth = 1 + v * 3; ctx.stroke();
+    }
+    const core = 18 + bassLevel * 0.35;
+    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, core * 2);
+    grad.addColorStop(0, getThemeColor(20, 1));
+    grad.addColorStop(1, getThemeColor(80, 0));
+    ctx.beginPath(); ctx.arc(cx, cy, core * 2, 0, Math.PI * 2);
+    ctx.fillStyle = grad; ctx.fill();
+  }
+
+  function drawEqStars(freqArray, bassLevel) {
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    for (let i = 0; i < 90; i++) {
+      const v = amp(freqAt(freqArray, i * 2.1));
+      const a = i / 90 * Math.PI * 2 + rotationAngle * 0.7;
+      const dist = 70 + v * Math.min(canvas.width, canvas.height) * 0.32;
+      const x = cx + Math.cos(a) * dist, y = cy + Math.sin(a) * dist;
+      const size = 1.5 + v * 5;
+      ctx.beginPath(); ctx.arc(x, y, size, 0, Math.PI * 2);
+      ctx.fillStyle = getThemeColor(i * 5, 0.35 + v * 0.65);
+      ctx.fill();
+    }
+  }
+
+  function drawLiquidWaves(freqArray, bassLevel) {
+    const center = canvas.height / 2;
+    const rows = 3;
+    for (let row = 0; row < rows; row++) {
+      const offset = (row - 1) * Math.min(canvas.height * 0.16, 110);
+      ctx.beginPath();
+      for (let x = 0; x <= canvas.width; x += 6) {
+        const idx = Math.floor(x / canvas.width * freqArray.length * 0.72);
+        const v = amp(freqAt(freqArray, idx));
+        const y = center + offset +
+          Math.sin(x * (0.008 + row * 0.001) + rotationAngle * (2 + row * 0.5)) *
+          (18 + v * 75 + bassLevel * 0.05);
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = getThemeColor(80 + row * 100 + bassLevel, 0.55 + row * 0.15);
+      ctx.lineWidth = 2.5 + row * 0.5;
+      ctx.shadowBlur = 10; ctx.shadowColor = ctx.strokeStyle;
+      ctx.stroke(); ctx.shadowBlur = 0;
+    }
+  }
+</script>
 </body>
 </html>
