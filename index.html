@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DreamWave // Anime Music Visualizer — Ultra EQ Clear</title>
+  <title>DreamWave // Anime Music Visualizer — PUBLIC DEMO</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -601,8 +601,107 @@
 }
 
 </style>
+
+<style id="gumroad-demo-style">
+/* ===== DREAMWAVE PUBLIC DEMO / GUMROAD ===== */
+.gumroad-buy-btn{
+  position:fixed;
+  top:16px;
+  right:20px;
+  z-index:10000;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px 20px;
+  border:1px solid rgba(255,182,193,.72);
+  border-radius:15px;
+  background:linear-gradient(135deg,#ff6bb3,#ff8fc8);
+  color:#fff !important;
+  font:800 14px/1 Inter,Segoe UI,sans-serif;
+  letter-spacing:.1px;
+  text-decoration:none !important;
+  box-shadow:0 8px 24px rgba(255,80,170,.28);
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+.gumroad-buy-btn:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.06);
+  box-shadow:0 11px 30px rgba(255,80,170,.38);
+}
+.gumroad-buy-btn:active{transform:translateY(0);}
+.gumroad-demo-badge{
+  position:fixed;
+  top:16px;
+  left:20px;
+  z-index:10000;
+  padding:6px 11px;
+  border:1px solid rgba(117,234,255,.28);
+  border-radius:9px;
+  background:rgba(5,8,14,.72);
+  color:rgba(255,255,255,.68);
+  font:800 11px/1 Inter,Segoe UI,sans-serif;
+  letter-spacing:.7px;
+  pointer-events:none;
+}
+.pro-locked-control{
+  opacity:.52 !important;
+  filter:saturate(.55);
+  position:relative;
+}
+.pro-locked-control:hover{
+  border-color:#ff75c8 !important;
+  color:#ff75c8 !important;
+}
+#modeSelect option.pro-locked-option{color:#888 !important;}
+.gumroad-lock-toast{
+  position:fixed;
+  left:50%;
+  top:18%;
+  transform:translate(-50%,-20px);
+  z-index:10001;
+  max-width:min(420px,90vw);
+  padding:14px 18px;
+  border:1px solid rgba(255,117,200,.45);
+  border-radius:12px;
+  background:rgba(12,8,18,.96);
+  color:#fff;
+  font:700 12px/1.5 Inter,Segoe UI,sans-serif;
+  letter-spacing:.3px;
+  text-align:center;
+  box-shadow:0 12px 40px rgba(0,0,0,.65),0 0 24px rgba(255,117,200,.12);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+}
+.gumroad-lock-toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+.gumroad-lock-toast a{
+  display:inline-block;
+  margin-top:8px;
+  color:#ff9bd6;
+  text-decoration:none;
+  border:1px solid rgba(255,155,214,.35);
+  border-radius:7px;
+  padding:6px 10px;
+}
+@media(max-width:700px){
+  .gumroad-buy-btn{top:10px;right:10px;padding:9px 12px;font-size:11px;}
+  .gumroad-demo-badge{top:10px;left:10px;font-size:9px;}
+}
+</style>
+
 </head>
 <body class="ultra-performance">
+
+  <div class="gumroad-demo-badge">PUBLIC DEMO • 12/28 VISUALIZERS</div>
+  <a class="gumroad-buy-btn"
+     href="https://arifai6.gumroad.com"
+     target="_blank"
+     rel="noopener noreferrer">🛒 Buy for Full Release Version</a>
+
 
   <div id="bgContainer"></div>
   <video id="videoBackground" class="video-background" playsinline muted preload="metadata" disablepictureinpicture></video>
@@ -637,29 +736,29 @@
             <option value="circular">⭕ Neon Circular (Spin)</option>
             <option value="bars">📊 Peak Bars Spectrum</option>
             <option value="starburst">💥 Starburst Rays</option>
-            <option value="liquid">💧 Organic Liquid Blob (Spin)</option>
+            <option value="liquid">💧 Organic Liquid Blob (Spin) 🔒 PRO</option>
             <option value="mirror">🪞 Mirror Symmetry</option>
-            <option value="spiral">🌀 Spiral Galaxy</option>
-            <option value="hexagon">💠 Neon Hexagon</option>
+            <option value="spiral">🌀 Spiral Galaxy 🔒 PRO</option>
+            <option value="hexagon">💠 Neon Hexagon 🔒 PRO</option>
             <option value="dna">⚡ Lightning DNA</option>
-            <option value="vortex">🌌 Cyber Vortex Tunnel</option>
-            <option value="lotus">🌸 Neon Lotus Mandala</option>
+            <option value="vortex">🌌 Cyber Vortex Tunnel 🔒 PRO</option>
+            <option value="lotus">🌸 Neon Lotus Mandala 🔒 PRO</option>
             <option value="radialbars">🎯 Radial Spectrum Bars</option>
-            <option value="cyberweb">🕸️ Cyber Neon Web</option>
-            <option value="hyperspace">🌌 Deep Space Hyperspace</option>
-            <option value="vinyl">💿 Rotating Vinyl Record</option>
+            <option value="cyberweb">🕸️ Cyber Neon Web 🔒 PRO</option>
+            <option value="hyperspace">🌌 Deep Space Hyperspace 🔒 PRO</option>
+            <option value="vinyl">💿 Rotating Vinyl Record 🔒 PRO</option>
             <option value="dualwave">🌊 Dual Wave Spectrum</option>
-            <option value="blackhole">🕳️ Quantum Black Hole</option>
-            <option value="matrixrain">🟢 Neon Matrix Rain</option>
-            <option value="prism">🔮 Cyber Prism Crystal</option>
-            <option value="supernova">💥 Supernova Explosion</option>
-            <option value="eqstars">✨ Equalizer Starfield</option>
+            <option value="blackhole">🕳️ Quantum Black Hole 🔒 PRO</option>
+            <option value="matrixrain">🟢 Neon Matrix Rain 🔒 PRO</option>
+            <option value="prism">🔮 Cyber Prism Crystal 🔒 PRO</option>
+            <option value="supernova">💥 Supernova Explosion 🔒 PRO</option>
+            <option value="eqstars">✨ Equalizer Starfield 🔒 PRO</option>
             <option value="liquidwaves">🌊 Liquid Cyber Waves</option>
             <option value="animeaura">✨ Anime Aura Pulse</option>
             <option value="energywings">🪽 Energy Wings</option>
-            <option value="magiccircle">🔮 Anime Magic Circle</option>
-            <option value="sakurapetals">🌸 Sakura Petal Storm</option>
-            <option value="galaxyring">🌌 Anime Galaxy Ring</option>
+            <option value="magiccircle">🔮 Anime Magic Circle 🔒 PRO</option>
+            <option value="sakurapetals">🌸 Sakura Petal Storm 🔒 PRO</option>
+            <option value="galaxyring">🌌 Anime Galaxy Ring 🔒 PRO</option>
             <option value="powerburst">⚡ Shonen Power Burst</option>
           </select>
           <label>TEMA WARNA / PALETTE</label>
@@ -736,10 +835,10 @@
           <label for="audioFiles" class="btn-dj">🎵 + MP3</label>
           <input type="file" id="audioFiles" accept="audio/*" multiple>
 
-          <label for="videoFiles" class="btn-dj" style="border-color:#ff75c8; color:#ff75c8;">🎬 VIDEO</label>
+          <label for="videoFiles" class="btn-dj pro-locked-control" style="border-color:#ff75c8; color:#ff75c8;">🔒 🎬 VIDEO • PRO</label>
           <input type="file" id="videoFiles" accept="video/*,.mp4,.webm,.mov,.m4v,.ogv,.avi,.mkv" multiple>
 
-          <label for="bgFile" class="btn-dj">🖼️ BG</label>
+          <label for="bgFile" class="btn-dj pro-locked-control">🔒 🖼️ BG • PRO</label>
           <input type="file" id="bgFile" accept="image/*">
 
         </div>
@@ -753,7 +852,13 @@
     </div>
   </div>
 
-  <script>
+  
+  <div id="gumroadLockToast" class="gumroad-lock-toast" aria-live="polite">
+    🔒 Fitur ini tersedia di <strong>DreamWave PRO</strong>.<br>
+    <a id="gumroadLockLink" href="https://arifai6.gumroad.com" target="_blank" rel="noopener noreferrer">Beli versi lengkap di Gumroad</a>
+  </div>
+
+<script>
   const canvas = document.getElementById('visualizer');
   const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
   const audioPlayer = document.getElementById('audioPlayer');
@@ -1046,6 +1151,7 @@
   }
 
   function addVideos(files) {
+    if (window.__DREAMWAVE_PRO_LOCKS) return;
     const videos = Array.from(files).filter(isVideoFile);
     if (!videos.length) return;
     videoPlaylist.push(...videos);
@@ -1062,6 +1168,7 @@
   }
 
   function loadBgImage(file) {
+    if (window.__DREAMWAVE_PRO_LOCKS) return;
     if (!file) return;
     clearVideoBackground();
     bgContainer.style.backgroundImage = `url(${URL.createObjectURL(file)})`;
@@ -1867,5 +1974,80 @@
   docks.forEach(d=>d.classList.remove('is-open'));
 })();
 </script>
+
+<script id="gumroad-demo-lock-js">
+(() => {
+  window.__DREAMWAVE_PRO_LOCKS = true;
+  const GUMROAD_URL = 'https://arifai6.gumroad.com';
+  const LOCKED_MODES = new Set([
+    'liquid','spiral','hexagon','vortex','lotus','cyberweb',
+    'hyperspace','vinyl','blackhole','matrixrain','prism','supernova',
+    'eqstars','magiccircle','sakurapetals','galaxyring'
+  ]);
+
+  const toast = document.getElementById('gumroadLockToast');
+  const toastLink = document.getElementById('gumroadLockLink');
+  if (toastLink) toastLink.href = GUMROAD_URL;
+
+  function showProToast(){
+    if (!toast) return;
+    toast.classList.add('show');
+    clearTimeout(window.__dwToastTimer);
+    window.__dwToastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+
+  const modeSelect = document.getElementById('modeSelect');
+  let previousMode = modeSelect ? modeSelect.value : 'waveform';
+
+  if (modeSelect) {
+    [...modeSelect.options].forEach(opt => {
+      if (LOCKED_MODES.has(opt.value)) {
+        opt.classList.add('pro-locked-option');
+        if (!opt.textContent.includes('🔒')) opt.textContent += ' 🔒 PRO';
+      }
+    });
+
+    modeSelect.addEventListener('change', e => {
+      const requested = e.target.value;
+      if (LOCKED_MODES.has(requested)) {
+        e.target.value = previousMode;
+        showProToast();
+        return;
+      }
+      previousMode = requested;
+    }, true);
+  }
+
+  function lockInput(inputId, labelText){
+    const input = document.getElementById(inputId);
+    if (input) input.disabled = true;
+    const label = document.querySelector(`label[for="${inputId}"]`);
+    if (label) {
+      label.classList.add('pro-locked-control');
+      label.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        showProToast();
+      }, true);
+    }
+  }
+
+  lockInput('bgFile', 'BG');
+  lockInput('videoFiles', 'VIDEO');
+
+  // Extra guard: even if a script calls these functions, demo mode blocks them.
+  const originalAddVideos = window.addVideos;
+  window.addVideos = function(files){
+    showProToast();
+    return;
+  };
+  const originalLoadBgImage = window.loadBgImage;
+  window.loadBgImage = function(file){
+    showProToast();
+    return;
+  };
+})();
+</script>
+
 </body>
 </html>
